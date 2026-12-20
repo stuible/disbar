@@ -116,6 +116,15 @@ enum ProtectionOverrideManager {
 
     // MARK: - Detected clients
 
+    /// Apps that used Protection Override in the last 90 seconds and aren't in `approved`.
+    static func unapproved(_ clients: [DetectedClient], approved: Set<String>, now: Date = Date()) -> [DetectedClient] {
+        let me = Bundle.main.bundleIdentifier
+        return clients.filter { client in
+            guard client.id != me, !approved.contains(client.id), let used = client.lastUsed else { return false }
+            return now.timeIntervalSince(used) < 90
+        }
+    }
+
     static func detectedClients() -> [DetectedClient] {
         detectedClients(saved: persistedDomain())
     }

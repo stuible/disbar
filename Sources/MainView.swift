@@ -24,6 +24,9 @@ struct MainView: View {
             Section("Protection Override Indicators") {
                 liveActivityRow
                 menuBarIconRow
+                if !model.showsMenuBarIcon {
+                    newAppsRows
+                }
             }
 
             Section("General") {
@@ -185,6 +188,22 @@ struct MainView: View {
             }
         }
         .disabled(model.isUnsupported || !model.controlCenterAccess)
+    }
+
+    @ViewBuilder
+    private var newAppsRows: some View {
+        Toggle(isOn: Binding(get: { model.showsIconForNewApps }, set: model.setShowsIconForNewApps)) {
+            FormRowLabel(title: "Show for new apps",
+                         subtitle: "Shows the icon while an app you haven't approved uses Protection Override.")
+        }
+        .disabled(model.isUnsupported || !model.controlCenterAccess)
+        ForEach(model.newApps) { client in
+            LabeledContent {
+                Button("Approve") { model.approve(client) }
+            } label: {
+                FormRowLabel(title: client.displayName, subtitle: "New app using Protection Override")
+            }
+        }
     }
 
     private var menuBarSubtitle: String {

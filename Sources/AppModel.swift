@@ -24,6 +24,7 @@ final class AppModel {
     private(set) var menuBarError: String?
     private(set) var isUnsupported = false
     private(set) var removedClients = ProtectionOverrideManager.removedClients
+    private(set) var showsIconForNewApps = MenuBarHidingManager.shared.showsIconForNewApps
 
     var hideNewApps = UserDefaults.standard.bool(forKey: ProtectionOverrideManager.hideNewAppsKey) {
         didSet {
@@ -67,6 +68,9 @@ final class AppModel {
         extendListOrder()
     }
 
+    /// Apps the user hasn't approved that are using Protection Override, which bring the icon back.
+    var newApps: [DetectedClient] { MenuBarHidingManager.shared.newApps(in: clients) }
+
     var hiddenCount: Int { listedClients.filter(\.isLiveActivityHidden).count }
 
     // MARK: - Actions
@@ -87,6 +91,17 @@ final class AppModel {
     func setShowsMenuBarIcon(_ shows: Bool) {
         showsMenuBarIcon = shows
         MenuBarHidingManager.shared.hidesMenuBarIcon = !shows
+    }
+
+    func setShowsIconForNewApps(_ shows: Bool) {
+        MenuBarHidingManager.shared.showsIconForNewApps = shows
+        showsIconForNewApps = MenuBarHidingManager.shared.showsIconForNewApps
+        refresh()
+    }
+
+    func approve(_ client: DetectedClient) {
+        MenuBarHidingManager.shared.approve(client.id)
+        refresh()
     }
 
     func setOpenAtLogin(_ enabled: Bool) {
@@ -155,6 +170,7 @@ final class AppModel {
         menuBarError = MenuBarHidingManager.shared.statusError
         isUnsupported = ControlCenterMenuBarHider.shared.isUnsupported
         removedClients = ProtectionOverrideManager.removedClients
+        showsIconForNewApps = MenuBarHidingManager.shared.showsIconForNewApps
         Task { await refreshAccess() }
     }
 

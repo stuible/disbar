@@ -41,6 +41,7 @@ Disbar only changes two of macOS's own settings files: Control Center's menu bar
 
 - **Live Activity:** **Hidden for All Apps**, **Hidden for Selected Apps**, or **Shown**. **Hidden for Selected Apps** lists every app that uses Protection Override, most recently used first, each with its own switch. **New apps** decides whether apps Disbar hasn't seen yet are hidden too. **+** adds an app, and **−** removes one and shows its Live Activity again.
 - **Menu bar icon:** on means the icon is shown, as in System Settings › Menu Bar. macOS shows it whenever a Live Activity is hidden, so leave it off to hide both.
+- **Show for new apps:** with the menu bar icon hidden, this brings it back while an app you haven't approved uses Protection Override, so a new app taking control doesn't go unnoticed. Apps using it when you turn this on are approved; click **Approve** next to a new one to hide the icon again.
 
 ### Troubleshooting
 

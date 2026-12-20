@@ -10,6 +10,12 @@ final class MenuBarHidingManager {
 
     private static let enabledKey = "coverMenuBarIconEnabled"
     private static let setupCompleteKey = "onboardingCompletedV1"
+    private static let newAppsKey = "showMenuBarIconForNewApps"
+    private static let approvedKey = "approvedMenuBarIconClients"
+
+    /// An app the user hasn't approved is using Protection Override, so the icon is shown for now.
+    private var newAppInControl = false
+    private var newAppTimer: Timer?
 
     private init() {}
 
@@ -19,15 +25,81 @@ final class MenuBarHidingManager {
         get { UserDefaults.standard.bool(forKey: Self.enabledKey) }
         set {
             UserDefaults.standard.set(newValue, forKey: Self.enabledKey)
-            let hider = ControlCenterMenuBarHider.shared
-            hider.hidesIcon = newValue
-            if newValue {
-                hider.expectIcon()
-                start()
+            applyIcon()
+        }
+    }
+
+    private func applyIcon() {
+        let hider = ControlCenterMenuBarHider.shared
+        let hide = hidesMenuBarIcon && !newAppInControl
+        hider.hidesIcon = hide
+        if hide {
+            hider.expectIcon()
+            start()
+        } else {
+            // Restoring stops the watchers; restart them if Live Activities still need hiding.
+            hider.disableAndRestore { [weak self] in self?.startIfActive() }
+        }
+        updateNewAppTimer()
+    }
+
+    // MARK: - New apps
+
+    /// While the icon is hidden, show it again whenever an app the user hasn't approved uses
+    /// Protection Override, so a new app taking control doesn't go unnoticed.
+    var showsIconForNewApps: Bool {
+        get { UserDefaults.standard.bool(forKey: Self.newAppsKey) }
+        set {
+            guard newValue != showsIconForNewApps else { return }
+            // Apps that already use Protection Override count as approved.
+            if newValue { approvedClients = Set(ProtectionOverrideManager.detectedClients().map(\.id)) }
+            UserDefaults.standard.set(newValue, forKey: Self.newAppsKey)
+            if !newValue && newAppInControl {
+                newAppInControl = false
+                applyIcon()
             } else {
-                // Restoring stops the watchers; restart them if Live Activities still need hiding.
-                hider.disableAndRestore { [weak self] in self?.startIfActive() }
+                updateNewAppTimer()
             }
+        }
+    }
+
+    var approvedClients: Set<String> {
+        get { Set(UserDefaults.standard.stringArray(forKey: Self.approvedKey) ?? []) }
+        set { UserDefaults.standard.set(newValue.sorted(), forKey: Self.approvedKey) }
+    }
+
+    /// The apps currently bringing the icon back.
+    func newApps(in clients: [DetectedClient]) -> [DetectedClient] {
+        guard showsIconForNewApps else { return [] }
+        return ProtectionOverrideManager.unapproved(clients, approved: approvedClients)
+    }
+
+    func approve(_ id: String) {
+        approvedClients.insert(id)
+        checkForNewApps()
+    }
+
+    private func updateNewAppTimer() {
+        guard hasCompletedOnboarding && hidesMenuBarIcon && showsIconForNewApps else {
+            newAppTimer?.invalidate()
+            newAppTimer = nil
+            newAppInControl = false
+            return
+        }
+        guard newAppTimer == nil else { return }
+        newAppTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in
+            Task { @MainActor in MenuBarHidingManager.shared.checkForNewApps() }
+        }
+        checkForNewApps()
+    }
+
+    private func checkForNewApps() {
+        ProtectionOverrideManager.loadDetectedClients { [weak self] clients in
+            guard let self, self.newAppTimer != nil else { return }
+            let inControl = !self.newApps(in: clients).isEmpty
+            guard inControl != self.newAppInControl else { return }
+            self.newAppInControl = inControl
+            self.applyIcon()
         }
     }
 
@@ -62,7 +134,8 @@ final class MenuBarHidingManager {
     }
 
     func startIfActive(forceReapply: Bool = false) {
-        ControlCenterMenuBarHider.shared.hidesIcon = hidesMenuBarIcon
+        ControlCenterMenuBarHider.shared.hidesIcon = hidesMenuBarIcon && !newAppInControl
+        updateNewAppTimer()
         guard isActive else {
             ControlCenterMenuBarHider.shared.stopWatchers()
             return

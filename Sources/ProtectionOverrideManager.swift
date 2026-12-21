@@ -384,6 +384,23 @@ enum ProtectionOverrideManager {
         }
     }
 
+    /// Live Activity for untrusted apps: hides it for `trusted` and shows it for every other app
+    /// Disbar knows about, read from disk so apps hidden in the meantime count too. Disbar stays hidden.
+    static func applyTrustInBackground(_ trusted: Set<String>, completion: @escaping @MainActor @Sendable ([DetectedClient]) -> Void) {
+        queue.async {
+            if canWrite && !restoring.withLock({ $0 }) && isPrivateAPIAvailable,
+               let hidden = persistedHiddenClients() {
+                let me = Bundle.main.bundleIdentifier
+                let known = Set(detectedClients().map(\.id)).union(hidden)
+                let show = known.subtracting(trusted).filter { $0 != me }
+                setClients(Array(trusted).sorted(), hidden: true)
+                setClients(Array(show).sorted(), hidden: false)
+            }
+            let clients = detectedClients()
+            DispatchQueue.main.async { completion(clients) }
+        }
+    }
+
     /// Adds an app to the Selected Apps list (with the plus button), hiding its Live Activity.
     static func addInBackground(clientID: String, completion: @escaping @MainActor @Sendable ([DetectedClient]) -> Void) {
         changeListInBackground(clientID: clientID, adding: true, completion: completion)

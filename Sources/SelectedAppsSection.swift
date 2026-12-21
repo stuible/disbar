@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Hidden for Selected Apps (issue #15): one switch per app that uses Protection Override, like
+/// Trusted Apps (issue #15): one switch per app that uses Protection Override, like
 /// System Settings › Privacy & Security › Accessibility. It's the window's last section, so the
 /// whole Form scrolls instead of a nested list.
 struct SelectedAppsSection: View {
@@ -15,14 +15,15 @@ struct SelectedAppsSection: View {
         let clients = model.listedClients
         Section {
             Toggle(isOn: $model.hideNewApps) {
-                FormRowLabel(title: "New apps", subtitle: "Hide the Live Activity for apps Disbar hasn't seen yet.")
+                FormRowLabel(title: "Trust new apps automatically",
+                             subtitle: "Off: apps Disbar hasn't seen yet show \(model.indicator.noun).")
             }
             .withAddRemoveBar(clients.isEmpty ? addRemoveBar : nil)
 
             ForEach(clients) { client in
-                Toggle(isOn: Binding(get: { client.isLiveActivityHidden },
-                                     set: { model.setHidden($0, for: client) })) {
-                    FormRowLabel(title: client.displayName, subtitle: Self.lastUsedText(client.lastUsed)) {
+                Toggle(isOn: Binding(get: { model.isTrusted(client) },
+                                     set: { model.setTrusted($0, for: client) })) {
+                    FormRowLabel(title: client.displayName, subtitle: subtitle(for: client)) {
                         Image(nsImage: model.icon(for: client))
                             .resizable()
                             .frame(width: 20, height: 20)
@@ -33,10 +34,12 @@ struct SelectedAppsSection: View {
                 .contentShape(.rect)
                 .onTapGesture { selection = client.id }
                 .contextMenu {
-                    Button("Remove from List") { remove(client) }
+                    if canRemove { Button("Remove from List") { remove(client) } }
                 }
                 .accessibilityAddTraits(selection == client.id ? .isSelected : [])
-                .accessibilityAction(named: "Remove from List") { remove(client) }
+                .accessibilityActions {
+                    if canRemove { Button("Remove from List") { remove(client) } }
+                }
                 // Grouped Forms ignore listRowBackground on macOS, so the highlight reaches past the
                 // row's 10 pt padding itself. It's the unemphasized selection color, so text stays as is.
                 .background {
@@ -48,17 +51,17 @@ struct SelectedAppsSection: View {
                 .withAddRemoveBar(client.id == clients.last?.id ? addRemoveBar : nil)
             }
         } header: {
-            Text("Selected Apps")
+            Text("Trusted Apps")
         } footer: {
-            Text("Apps that are off here still show the Live Activity.")
+            Text("Turn an app on to trust it. Trusted apps never show an indicator.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
         .onChange(of: focusedClient) { _, id in
             if let id { selection = id }
         }
-        // Without access, changes here couldn't be saved.
-        .disabled(!model.preferencesAccess)
+        // Without access, changes here couldn't be saved (or, for the menu bar icon, applied).
+        .disabled(!model.preferencesAccess || (model.indicator == .menuBarIcon && !model.controlCenterAccess))
     }
 
     /// The +/- bar along the bottom of the card, as in System Settings › Privacy & Security. SwiftUI
@@ -72,7 +75,7 @@ struct SelectedAppsSection: View {
                 guard let client = model.listedClients.first(where: { $0.id == selection }) else { return }
                 remove(client)
             }
-            .disabled(!model.listedClients.contains { $0.id == selection })
+            .disabled(!canRemove || !model.listedClients.contains { $0.id == selection })
             Spacer()
         }
         .padding(.horizontal, 4)
@@ -89,7 +92,11 @@ struct SelectedAppsSection: View {
         .onTapGesture {}
     }
 
+    /// For the menu bar icon every app's Live Activity stays hidden, so there's nothing to remove.
+    private var canRemove: Bool { model.mode == .selectedApps }
+
     private func remove(_ client: DetectedClient) {
+        guard canRemove else { return }
         model.remove(client)
         if selection == client.id { selection = nil }
     }
@@ -101,6 +108,14 @@ struct SelectedAppsSection: View {
             .frame(width: 28, height: 24)
             .contentShape(.rect)
             .buttonStyle(.borderless)
+    }
+
+    private func subtitle(for client: DetectedClient) -> String? {
+        if model.untrustedInControl.contains(where: { $0.id == client.id }) {
+            let shown = model.indicator == .liveActivity ? "Live Activity" : "menu bar icon"
+            return "Using Protection Override now · \(shown) showing"
+        }
+        return Self.lastUsedText(client.lastUsed)
     }
 
     private static let lastUsedFormatter: RelativeDateTimeFormatter = {

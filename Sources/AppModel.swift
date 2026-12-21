@@ -19,6 +19,29 @@ final class AppModel {
     @ObservationIgnored private var iconCache: [String: NSImage] = [:]
     private(set) var mode = ProtectionOverrideManager.mode
     private(set) var showsMenuBarIcon = !MenuBarHidingManager.shared.hidesMenuBarIcon
+    private(set) var iconForUntrustedApps = MenuBarHidingManager.shared.showsIconForUntrustedApps
+    /// Trusted Apps for the menu bar icon. For the Live Activity, trust is each app's hidden flag.
+    private(set) var trustedIDs = TrustStore.trusted
+    private(set) var savedAudience = IndicatorAudience.saved
+    /// Untrusted apps using Protection Override right now, refreshed with the client list.
+    private(set) var untrustedInControl: [DetectedClient] = []
+    /// While trust is being written to the Live Activity, show `trustedIDs` instead of half-written flags.
+    private(set) var trustPushPending = false
+    @ObservationIgnored private var trustPushGeneration = 0
+    @ObservationIgnored private var clientsLoaded = false
+
+    /// Whether the menu bar matches the setting: the icon should be hidden but is on screen.
+    enum IconCheck: Equatable {
+        case matches
+        /// Disbar is still removing it.
+        case hiding
+        /// Disbar ran out of automatic attempts for now.
+        case failed
+    }
+    private(set) var iconCheck = IconCheck.matches
+    /// A change from the window is still being written or the menu bar is still being restored.
+    private(set) var isApplyingChange = false
+    @ObservationIgnored private var changeGeneration = 0
     private(set) var openAtLogin = LoginItemManager.isEnabled
     private(set) var loginNeedsApproval = LoginItemManager.needsApproval
     private(set) var controlCenterAccess = FileAccess.controlCenterReadable()
@@ -33,6 +56,162 @@ final class AppModel {
         didSet {
             UserDefaults.standard.set(hideNewApps, forKey: ProtectionOverrideManager.hideNewAppsKey)
         }
+    }
+
+    // MARK: - Indicator
+
+    /// The picture picker's choice, derived from the stored Live Activity and menu bar icon settings.
+    var indicator: Indicator {
+        switch mode {
+        case .shown, .selectedApps: .liveActivity
+        case .allApps: showsMenuBarIcon || iconForUntrustedApps ? .menuBarIcon : .none
+        }
+    }
+
+    /// "Show it for". While the indicator is None it's hidden, and the last choice is kept.
+    var audience: IndicatorAudience {
+        switch (indicator, mode) {
+        case (.none, _): savedAudience
+        case (.liveActivity, .selectedApps): .untrustedApps
+        case (.liveActivity, _): .allApps
+        case (.menuBarIcon, _): iconForUntrustedApps ? .untrustedApps : .allApps
+        }
+    }
+
+    var showsTrustedApps: Bool { indicator != .none && audience == .untrustedApps }
+
+    func setIndicator(_ new: Indicator) { apply(new, audience) }
+
+    func setAudience(_ new: IndicatorAudience) { apply(indicator, new) }
+
+    /// Maps the choice onto Disbar's settings:
+    /// - None: Live Activity hidden for all apps, icon hidden.
+    /// - Menu Bar Icon, All Apps: Live Activity hidden for all apps, icon shown.
+    /// - Menu Bar Icon, Untrusted Apps: Live Activity hidden for all apps, icon shown only while an
+    ///   untrusted app is in control.
+    /// - Live Activity, All Apps: Disbar leaves both alone.
+    /// - Live Activity, Untrusted Apps: Live Activity hidden for trusted apps, icon hidden.
+    func apply(_ newIndicator: Indicator, _ newAudience: IndicatorAudience) {
+        if newIndicator != .none {
+            IndicatorAudience.saved = newAudience
+            update(\.savedAudience, to: newAudience)
+        }
+        let untrusted = newIndicator != .none && newAudience == .untrustedApps
+        if untrusted {
+            // The list mirrors the Live Activity flags while that mode is on (applyClients). Before the
+            // first load, or for someone upgrading from Selected Apps, read the flags from disk.
+            if mode == .selectedApps && !trustPushPending && (!clientsLoaded || !TrustStore.hasTrusted) {
+                let me = Bundle.main.bundleIdentifier
+                // A failed read keeps the trust Disbar already has rather than clearing it.
+                if let hidden = ProtectionOverrideManager.persistedHiddenClients() {
+                    TrustStore.trusted = Set(hidden.filter { $0 != me && !removedClients.contains($0) })
+                }
+            } else if !TrustStore.hasTrusted {
+                TrustStore.trusted = []
+            }
+            if newIndicator == .menuBarIcon {
+                TrustStore.seen = TrustStore.seen.union(clients.map(\.id))
+            }
+            update(\.trustedIDs, to: TrustStore.trusted)
+        }
+
+        let iconForUntrusted = newIndicator == .menuBarIcon && newAudience == .untrustedApps
+        let newMode: LiveActivityMode
+        let showsIcon: Bool
+        switch (newIndicator, newAudience) {
+        case (.none, _): (newMode, showsIcon) = (.allApps, false)
+        case (.menuBarIcon, .allApps): (newMode, showsIcon) = (.allApps, true)
+        case (.menuBarIcon, .untrustedApps): (newMode, showsIcon) = (.allApps, false)
+        case (.liveActivity, .allApps): (newMode, showsIcon) = (.shown, true)
+        case (.liveActivity, .untrustedApps): (newMode, showsIcon) = (.selectedApps, false)
+        }
+
+        // Write in the order that never passes through a state neither choice wants: showing the icon
+        // goes first, so leaving Untrusted Apps for All Apps doesn't hide the icon and then restore it.
+        if showsIcon && !showsMenuBarIcon { setShowsMenuBarIcon(true) }
+        update(\.iconForUntrustedApps, to: iconForUntrusted)
+        MenuBarHidingManager.shared.showsIconForUntrustedApps = iconForUntrusted
+        if mode != newMode {
+            setMode(newMode)
+            if newMode == .selectedApps { pushTrustToLiveActivity() }
+        }
+        if showsMenuBarIcon != showsIcon { setShowsMenuBarIcon(showsIcon) }
+        refreshUntrustedInControl()
+        confirmChange()
+    }
+
+    /// Right after a change the status matters most: say it's applying until Disbar's writes and any
+    /// menu bar restore finish, then look at the menu bar every half second for a few seconds.
+    private func confirmChange() {
+        changeGeneration += 1
+        let generation = changeGeneration
+        update(\.isApplyingChange, to: true)
+        update(\.iconCheck, to: .matches)
+        Task { [weak self] in
+            await withCheckedContinuation { continuation in
+                ProtectionOverrideManager.afterPendingWrites { continuation.resume() }
+            }
+            let hider = ControlCenterMenuBarHider.shared
+            var waited = 0
+            while hider.isRestoring && waited < 100 {
+                try? await Task.sleep(for: .milliseconds(100))
+                waited += 1
+            }
+            guard let self, self.changeGeneration == generation else { return }
+            self.refresh()
+            self.update(\.isApplyingChange, to: false)
+            for _ in 0..<16 {
+                await self.checkIconOnScreen()
+                try? await Task.sleep(for: .milliseconds(500))
+                guard self.changeGeneration == generation else { return }
+            }
+        }
+    }
+
+    /// Live Activity for untrusted apps: hide it for trusted apps and show it for the rest. Until the
+    /// write finishes, the list shows `trustedIDs` and doesn't mirror the half-written flags.
+    private func pushTrustToLiveActivity() {
+        trustPushGeneration += 1
+        let generation = trustPushGeneration
+        trustPushPending = true
+        ProtectionOverrideManager.applyTrustInBackground(TrustStore.trusted) { [weak self] fetched in
+            // A newer push is on its way: its result is the one to show.
+            guard let self, self.trustPushGeneration == generation else { return }
+            self.trustPushPending = false
+            self.applyClients(fetched)
+        }
+    }
+
+    func isTrusted(_ client: DetectedClient) -> Bool {
+        mode == .selectedApps && !trustPushPending ? client.isLiveActivityHidden : trustedIDs.contains(client.id)
+    }
+
+    func setTrusted(_ trusted: Bool, for client: DetectedClient) {
+        TrustStore.setTrusted(trusted, client.id)
+        update(\.trustedIDs, to: TrustStore.trusted)
+        if mode == .selectedApps {
+            setHidden(trusted, for: client)
+        } else {
+            MenuBarHidingManager.shared.evaluateUntrusted()
+        }
+        refreshUntrustedInControl()
+    }
+
+    /// Recomputes `untrustedInControl`. For the menu bar icon it's whatever MenuBarHidingManager
+    /// last found, so the window agrees with the icon.
+    private func refreshUntrustedInControl() {
+        let result: [DetectedClient]
+        if !showsTrustedApps {
+            result = []
+        } else if indicator == .menuBarIcon {
+            let ids = Set(MenuBarHidingManager.shared.untrustedInControl)
+            result = listedClients.filter { ids.contains($0.id) && !isTrusted($0) }
+        } else {
+            let now = Date()
+            let tapOwners = Set(ProtectionOverrideManager.activeModifyingTapBundleIDs())
+            result = listedClients.filter { !isTrusted($0) && TrustStore.isInControl($0, now: now, tapOwners: tapOwners) }
+        }
+        update(\.untrustedInControl, to: result)
     }
 
     // MARK: - Derived state
@@ -111,11 +290,7 @@ final class AppModel {
     }
 
     func retryMenuBarAction() {
-        if showsMenuBarIcon {
-            MenuBarHidingManager.shared.hidesMenuBarIcon = false
-        } else {
-            ControlCenterMenuBarHider.shared.ensureHidden(forceRestart: true)
-        }
+        MenuBarHidingManager.shared.retryIconChange()
     }
 
     func setMode(_ newMode: LiveActivityMode) {
@@ -169,16 +344,19 @@ final class AppModel {
         }
     }
 
-    /// The plus button: choose an app whose Live Activity should be hidden.
+    /// The plus button: choose an app to trust (its Live Activity is hidden).
     func addApp() {
         let panel = NSOpenPanel()
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
         panel.allowedContentTypes = [.application]
         panel.allowsMultipleSelection = false
         panel.prompt = "Add"
-        panel.message = "Choose an app whose Live Activity Disbar should hide."
+        panel.message = "Choose an app to trust. Trusted apps never show an indicator."
         guard panel.runModal() == .OK, let url = panel.url,
               let bundleID = Bundle(url: url)?.bundleIdentifier else { return }
+        TrustStore.setTrusted(true, bundleID)
+        update(\.trustedIDs, to: TrustStore.trusted)
+        MenuBarHidingManager.shared.evaluateUntrusted()
         ProtectionOverrideManager.addInBackground(clientID: bundleID) { [weak self] fetched in
             guard let self else { return }
             self.applyClients(fetched)
@@ -210,6 +388,14 @@ final class AppModel {
             }
         }
         update(\.clients, to: merged)
+        clientsLoaded = true
+        if mode == .selectedApps && !trustPushPending {
+            // Live Activity for untrusted apps: trust is the hidden flag; mirror it for switching.
+            let trusted = Set(listedClients.filter(\.isLiveActivityHidden).map(\.id))
+            if TrustStore.trusted != trusted { TrustStore.trusted = trusted }
+            update(\.trustedIDs, to: trusted)
+        }
+        refreshUntrustedInControl()
     }
 
     /// The locations Disbar can't use yet.
@@ -239,6 +425,9 @@ final class AppModel {
         update(\.mode, to: currentMode)
         let showsIcon = !MenuBarHidingManager.shared.hidesMenuBarIcon
         update(\.showsMenuBarIcon, to: showsIcon)
+        update(\.iconForUntrustedApps, to: MenuBarHidingManager.shared.showsIconForUntrustedApps)
+        if mode != .selectedApps { update(\.trustedIDs, to: TrustStore.trusted) }
+        refreshUntrustedInControl()
         let loginStatus = LoginItemManager.status
         let isEnabled = loginStatus == .enabled
         update(\.openAtLogin, to: isEnabled)
@@ -269,6 +458,25 @@ final class AppModel {
         }
     }
 
+    /// Looks at the menu bar (needs Protection Override permission), so the window never says the
+    /// icon is hidden while it's on screen.
+    private func checkIconOnScreen() async {
+        let manager = MenuBarHidingManager.shared
+        guard manager.isActive, manager.effectiveHidesIcon, protectionOverrideAllowed else {
+            update(\.iconCheck, to: .matches)
+            return
+        }
+        let visible = await Task.detached(priority: .utility) {
+            ControlCenterMenuBarHider.isIconVisibleNow()
+        }.value
+        // The setting may have changed while checking.
+        guard visible == true, manager.effectiveHidesIcon else {
+            update(\.iconCheck, to: .matches)
+            return
+        }
+        update(\.iconCheck, to: ControlCenterMenuBarHider.shared.hasGivenUpOnIcon ? .failed : .hiding)
+    }
+
     /// Polls while the window is open, so granting access shows up right away.
     func monitor() async {
         refresh()
@@ -282,6 +490,7 @@ final class AppModel {
             let unsupported = ControlCenterMenuBarHider.shared.isUnsupported
             update(\.isUnsupported, to: unsupported)
             if tick.isMultiple(of: 3) { refresh() }
+            if tick.isMultiple(of: 2) { await checkIconOnScreen() }
         }
     }
 

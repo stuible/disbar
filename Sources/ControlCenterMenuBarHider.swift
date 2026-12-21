@@ -35,6 +35,9 @@ final class ControlCenterMenuBarHider {
     private(set) var isUnsupported = false
     /// False while the menu bar icon is shown: the watchers then only keep Live Activities hidden.
     var hidesIcon = true
+    /// Called when macOS reports Protection Override activity, so the menu bar icon for untrusted
+    /// apps can be re-evaluated.
+    var onClientActivity: (@MainActor (_ hold: Bool) -> Void)?
     private(set) var isApplied: Bool = false
     private(set) var iconCurrentlyVisible: Bool = false
 
@@ -92,10 +95,12 @@ final class ControlCenterMenuBarHider {
         logWatcher?.start()
 
         clientWatcher = LiveActivityClientWatcher(
-            onClientStateChanged: {
+            onClientStateChanged: { [weak self] in
+                self?.onClientActivity?(true)
                 ProtectionOverrideManager.applyInBackground()
             },
             onEventTapAdded: { [weak self] in
+                self?.onClientActivity?(true)
                 ProtectionOverrideManager.hideActiveTapOwnersInBackground { [weak self] in
                     guard let self, self.isRunning, self.hidesIcon else { return }
                     self.expectIcon()
@@ -109,6 +114,7 @@ final class ControlCenterMenuBarHider {
         verifyTimer?.invalidate()
         verifyTimer = Timer.scheduledTimer(withTimeInterval: 15.0, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
+                self?.onClientActivity?(false)
                 self?.ensureHidden(forceRestart: false)
             }
         }
@@ -151,6 +157,11 @@ final class ControlCenterMenuBarHider {
     /// matters most), or only when the icon doesn't reappear on its own.
     /// `stopAllWatchers`: stops Live Activity watchers too (uninstall); false cancels only menu bar work.
     func restorePreferences(restartMenuBar: Bool = true, stopAllWatchers: Bool = true, completion: @escaping @MainActor (Bool) -> Void) {
+        restoresInFlight += 1
+        let completion: @MainActor (Bool) -> Void = { [weak self] ok in
+            self?.restoresInFlight -= 1
+            completion(ok)
+        }
         if stopAllWatchers {
             stopWatchers()
         } else {
@@ -203,6 +214,17 @@ final class ControlCenterMenuBarHider {
         return false
     }
 
+    /// The icon should be hidden, but Disbar is out of automatic attempts for now: no restarts left
+    /// and live flips waiting out their long backoff (2 to 30 minutes).
+    /// Restores of macOS's menu bar settings still running (each may restart MenuBarAgent).
+    private(set) var restoresInFlight = 0
+    var isRestoring: Bool { restoresInFlight > 0 }
+
+    var hasGivenUpOnIcon: Bool {
+        hidesIcon && Self.automaticRestartsRemaining == 0 && consecutiveFlipFailures >= 2
+            && !isApplying && !isFlipping && !restartPending
+    }
+
     /// Live check (needs Protection Override/Accessibility): is the Protection Override icon on screen right now?
     nonisolated static func isIconVisibleNow() -> Bool? {
         guard AXIsProcessTrusted() else { return nil }
@@ -213,6 +235,7 @@ final class ControlCenterMenuBarHider {
     /// shortly after (macOS registers the new client in DisplayInUseState a moment later).
     private func handleLogEvent() {
         guard isRunning else { return }
+        onClientActivity?(true)
         ProtectionOverrideManager.hideActiveTapOwnersInBackground { [weak self] in
             guard let self, self.isRunning, self.hidesIcon else { return }
             self.expectIcon()
@@ -225,7 +248,10 @@ final class ControlCenterMenuBarHider {
         pendingEventWork.forEach { $0.cancel() }
         pendingEventWork = [
             (0.25, DispatchWorkItem { [weak self] in self?.ensureHidden(forceRestart: false) }),
-            (1.25, DispatchWorkItem { ProtectionOverrideManager.applyInBackground() }),
+            (1.25, DispatchWorkItem { [weak self] in
+                ProtectionOverrideManager.applyInBackground()
+                self?.onClientActivity?(true)
+            }),
             (2.75, DispatchWorkItem { [weak self] in self?.ensureHidden(forceRestart: false) }),
         ].map { delay, work in
             DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)

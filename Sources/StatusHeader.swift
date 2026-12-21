@@ -12,9 +12,12 @@ struct StatusHeader: View {
 
     let title: String
     let message: String
-    let symbol: String
+    /// Nil when everything is as it should be, so the message stands alone.
+    let symbol: String?
     let color: Color
     var action: Action?
+    /// Shows a spinner instead of the symbol, while Disbar is working on something.
+    var inProgress = false
 
     var body: some View {
         HStack(alignment: action == nil ? .center : .top, spacing: 12) {
@@ -31,8 +34,13 @@ struct StatusHeader: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
-                    Image(systemName: symbol)
-                        .foregroundStyle(color)
+                    if inProgress {
+                        ProgressView()
+                            .controlSize(.mini)
+                    } else if let symbol {
+                        Image(systemName: symbol)
+                            .foregroundStyle(color)
+                    }
                 }
                 .font(.subheadline)
                 .labelStyle(StatusLineLabelStyle())

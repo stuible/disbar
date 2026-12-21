@@ -10,15 +10,15 @@ struct WelcomeStep: View {
                         subtitle: "macOS shows a Live Activity and a menu bar icon whenever an app uses System & App Protection Override. Disbar keeps them out of your way.",
                         iconSize: 88)
             VStack(alignment: .leading, spacing: 16) {
-                feature(title: "Quiet the Live Activity",
-                        subtitle: "Hide it for every app, or only for the apps you choose.") {
+                feature(title: "Choose what you see",
+                        subtitle: "Nothing, the menu bar icon, or the Live Activity when an app takes control.") {
                     // eye.slash is wider than the other two at the same size, so it's drawn smaller.
                     Image(systemName: "eye.slash.fill")
                         .font(.system(size: 20))
                         .foregroundStyle(.blue)
                 }
-                feature(title: "Clear the menu bar",
-                        subtitle: "This icon stays gone after restarts and wake from sleep.") {
+                feature(title: "Trust the apps you use",
+                        subtitle: "Only apps you haven't trusted show an indicator. Your choice stays after restarts.") {
                     MenuBarGlyph()
                         .frame(width: 26, height: 26)
                         .foregroundStyle(.indigo)

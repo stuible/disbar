@@ -1,8 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// The Disbar window after setup: a status header, the two Protection Override indicators,
-/// General, and (for Selected Apps) the app list.
+/// The Disbar window after setup: a status header, the Protection Override Indicator picker,
+/// General, and (for Untrusted Apps) the Trusted Apps list.
 struct MainView: View {
     @Bindable var model: AppModel
 
@@ -21,10 +21,7 @@ struct MainView: View {
                 header
             }
 
-            Section("Protection Override Indicators") {
-                liveActivityRow
-                menuBarIconRow
-            }
+            indicatorSection
 
             Section("General") {
                 Toggle(isOn: Binding(get: { model.openAtLogin }, set: model.setOpenAtLogin)) {
@@ -45,7 +42,7 @@ struct MainView: View {
                 }
             }
 
-            if model.mode == .selectedApps {
+            if model.showsTrustedApps {
                 SelectedAppsSection(model: model)
             }
         }
@@ -88,7 +85,7 @@ struct MainView: View {
             model.allowAccess()
         }
         switch model.access {
-        case .none where model.wantsAnyHiding:
+        case .none:
             return StatusHeader(title: "Disbar needs attention",
                                 message: "Disbar lost access to its settings files, so the icon may come back.",
                                 symbol: warning, color: .orange, action: allowAccess)
@@ -100,6 +97,11 @@ struct MainView: View {
             return StatusHeader(title: "The menu bar icon can't be hidden",
                                 message: "Allow access to the menu bar settings so Disbar can change it.",
                                 symbol: warning, color: .orange, action: allowAccess)
+        case .partial:
+            // The indicator picker needs both files, so it stays disabled until both are allowed.
+            return StatusHeader(title: "Disbar needs access",
+                                message: "Allow access to both settings files to change what you see.",
+                                symbol: warning, color: .orange, action: allowAccess)
         default:
             break
         }
@@ -110,6 +112,23 @@ struct MainView: View {
                                     model.retryMenuBarAction()
                                 })
         }
+        if model.isApplyingChange {
+            return StatusHeader(title: "Applying your change…", message: onMessage,
+                                symbol: nil, color: .secondary, inProgress: true)
+        }
+        switch model.iconCheck {
+        case .hiding:
+            return StatusHeader(title: "Hiding the menu bar icon…",
+                                message: "macOS is showing it right now. Disbar is removing it.",
+                                symbol: nil, color: .secondary, inProgress: true)
+        case .failed:
+            return StatusHeader(title: "The menu bar icon is still showing",
+                                message: "Disbar couldn't remove it and will keep trying every few minutes.",
+                                symbol: "xmark.circle.fill", color: .red,
+                                action: .init(title: "Try Again") { model.retryMenuBarAction() })
+        case .matches:
+            break
+        }
         if model.loginNeedsApproval {
             return StatusHeader(title: "Open at login needs approval",
                                 message: "Allow Disbar in Login Items so it keeps working after a restart.",
@@ -117,78 +136,84 @@ struct MainView: View {
                                 action: .init(title: "Open Login Items…") { LoginItemManager.openLoginItemsSettings() })
         }
         guard model.wantsAnyHiding else {
-            return StatusHeader(title: "Disbar is off", message: "The Live Activity and its menu bar icon are shown.",
-                                symbol: "circle.slash", color: .secondary)
+            return StatusHeader(title: "Disbar is off", message: "macOS shows the Live Activity for every app.",
+                                symbol: nil, color: .secondary)
+        }
+        if !model.protectionOverrideAllowed && !model.showsMenuBarIcon {
+            // Without Protection Override Disbar can't read the menu bar, so it can't confirm the icon.
+            let allow = StatusHeader.Action(title: "Allow Protection Override…") {
+                SystemSettingsLinks.openProtectionOverride()
+            }
+            if model.iconForUntrustedApps {
+                return StatusHeader(title: "Disbar can't tell apps apart",
+                                    message: "Without Protection Override, Disbar can't see which app is in control, so the menu bar icon stays shown for every app.",
+                                    symbol: "questionmark.circle.fill", color: .secondary, action: allow)
+            }
+            return StatusHeader(title: "Disbar can't check the menu bar",
+                                message: "Without Protection Override, Disbar can't see whether the menu bar icon is hidden.",
+                                symbol: "questionmark.circle.fill", color: .secondary, action: allow)
+        }
+        if let app = model.untrustedInControl.first {
+            let others = model.untrustedInControl.count - 1
+            let who = others == 0 ? "\(app.displayName) isn't" : "\(app.displayName) and \(others) more aren't"
+            return StatusHeader(title: "Disbar is on", message: "\(who) trusted, so \(model.indicator.noun) is showing.",
+                                symbol: "info.circle.fill", color: .blue)
         }
         return StatusHeader(title: "Disbar is on", message: onMessage, symbol: "checkmark.circle.fill", color: .green)
     }
 
     private var onMessage: String {
-        let icon = !model.showsMenuBarIcon
-        guard model.hidesLiveActivity else {
-            return "Hiding the menu bar icon."
-        }
-        switch model.mode {
-        case .allApps:
-            return icon ? "Hiding the Live Activity and its menu bar icon." : "Hiding the Live Activity."
-        case .selectedApps:
-            let total = model.listedClients.count
-            let apps = "Hiding the Live Activity for \(model.hiddenCount) of \(total) \(total == 1 ? "app" : "apps")"
-            return icon ? apps + ", and its menu bar icon." : apps + "."
-        case .shown:
-            return "Hiding the menu bar icon."
+        switch (model.indicator, model.audience) {
+        case (.none, _): "Live Activities and the menu bar icon are hidden."
+        case (.menuBarIcon, .allApps): "Live Activities are hidden. Apps show the menu bar icon instead."
+        case (.menuBarIcon, .untrustedApps): "Trusted apps stay quiet. Other apps show the menu bar icon."
+        case (.liveActivity, .untrustedApps): "Trusted apps stay quiet. Other apps show the Live Activity."
+        case (.liveActivity, .allApps): "macOS shows the Live Activity for every app."
         }
     }
 
-    // MARK: - Indicators
+    // MARK: - Indicator
 
-    private var liveActivityRow: some View {
-        Picker(selection: Binding(get: { model.mode }, set: model.setMode)) {
-            Text(LiveActivityMode.allApps.title).tag(LiveActivityMode.allApps)
-            Text(LiveActivityMode.selectedApps.title).tag(LiveActivityMode.selectedApps)
-            Divider()
-            Text(LiveActivityMode.shown.title).tag(LiveActivityMode.shown)
-        } label: {
-            FormRowLabel(title: "Live Activity", subtitle: liveActivitySubtitle) {
-                IconTile("eye.slash.fill", color: .blue)
+    private var indicatorSection: some View {
+        Section {
+            IndicatorPicker(selection: model.indicator, onSelect: model.setIndicator)
+            if model.indicator != .none {
+                Picker(selection: Binding(get: { model.audience }, set: model.setAudience)) {
+                    ForEach(IndicatorAudience.allCases) { Text($0.title).tag($0) }
+                } label: {
+                    FormRowLabel(title: "Show it for", subtitle: audienceSubtitle)
+                }
+                .pickerStyle(.menu)
             }
+        } header: {
+            Text("Protection Override Indicator")
+        } footer: {
+            Text(indicatorFooter)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
         }
-        .pickerStyle(.menu)
-        .disabled(!model.preferencesAccess || !ProtectionOverrideManager.isPrivateAPIAvailable)
+        // Without access to both settings files (or the private API), choices couldn't be applied.
+        .disabled(!model.preferencesAccess || !model.controlCenterAccess || model.isUnsupported
+                  || !ProtectionOverrideManager.isPrivateAPIAvailable)
     }
 
-    private var liveActivitySubtitle: String {
-        // Same check main's settings window made: without the private API Disbar doesn't apply modes.
+    private var audienceSubtitle: String? {
+        guard model.audience == .untrustedApps else { return nil }
+        if model.indicator == .menuBarIcon && !model.protectionOverrideAllowed {
+            // Without it Disbar can't check the menu bar without restarting it, so the icon stays shown.
+            return "Allow Protection Override in General so Disbar can tell apps apart."
+        }
+        return "Trusted apps, listed below, never show it."
+    }
+
+    private var indicatorFooter: String {
         if !ProtectionOverrideManager.isPrivateAPIAvailable { return "Not supported on this version of macOS." }
-        if !model.preferencesAccess { return "Needs access to its settings file." }
-        switch model.mode {
-        case .allApps:
-            let count = model.listedClients.count
-            return count == 0 ? "Every app that uses it, including new ones."
-                : "All \(count) \(count == 1 ? "app" : "apps") that use it, plus new ones."
-        case .selectedApps: return "Choose the apps in the list below."
-        case .shown: return "macOS shows it while an app uses Protection Override."
-        }
-    }
-
-    private var menuBarIconRow: some View {
-        Toggle(isOn: Binding(get: { model.showsMenuBarIcon }, set: model.setShowsMenuBarIcon)) {
-            FormRowLabel(title: "Menu bar icon", subtitle: menuBarSubtitle) {
-                IconTile(.menuBarGlyph, color: .indigo)
-            }
-        }
-        .disabled(model.isUnsupported || !model.controlCenterAccess)
-    }
-
-    private var menuBarSubtitle: String {
         if model.isUnsupported {
             let version = ProcessInfo.processInfo.operatingSystemVersion
-            return "Disbar can't hide it on macOS \(version.majorVersion).\(version.minorVersion) yet."
+            return "Disbar can't hide the menu bar icon on macOS \(version.majorVersion).\(version.minorVersion) yet."
         }
-        if !model.controlCenterAccess { return "Needs access to its settings file." }
-        return model.showsMenuBarIcon
-            ? "Shown. Turn off to hide it."
-            : "Hidden. macOS shows it when the Live Activity is hidden."
+        if !model.preferencesAccess || !model.controlCenterAccess { return "Allow access to Disbar's settings files to change this." }
+        return "The menu bar icon is what macOS shows when a Live Activity is hidden."
     }
 
     // MARK: - General

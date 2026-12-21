@@ -16,6 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         _ = UpdaterManager.shared
         FileAccess.restoreBookmarks()
 
+        MenuBarHidingManager.shared.migrateIndicatorSettings()
         MenuBarHidingManager.shared.startIfActive(forceReapply: forceReapply)
 
         NotificationCenter.default.addObserver(forName: .disbarAccessGranted, object: nil, queue: .main) { _ in

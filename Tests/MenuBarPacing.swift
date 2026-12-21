@@ -24,6 +24,16 @@ extension ControlCenterMenuBarHider {
         precondition(waiter.wait(timeout: .now()) == .success)
         precondition(waiter.wait(timeout: .now()) == .timedOut)
         print("PASS: wake registration and one-shot preference signal")
+        let now = Date()
+        let recent = DetectedClient(id: "com.example.new", displayName: "New", isLiveActivityHidden: true,
+                                    lastUsed: now.addingTimeInterval(-10))
+        let stale = DetectedClient(id: "com.example.old", displayName: "Old", isLiveActivityHidden: true,
+                                   lastUsed: now.addingTimeInterval(-600))
+        precondition(TrustStore.untrustedInControl([recent, stale], trusted: [], now: now).map(\.id) == ["com.example.new"])
+        precondition(TrustStore.untrustedInControl([recent, stale], trusted: ["com.example.new"], now: now).isEmpty)
+        precondition(TrustStore.untrustedInControl([recent, stale], trusted: [], now: now,
+                                                   tapOwners: ["com.example.old"]).count == 2)
+        print("PASS: only recent or tap-owning untrusted apps count as in control")
         var ready = MenuBarPacing()
         precondition(!ready.replacementReady(at: 1))
         ready.restarted(at: 10)

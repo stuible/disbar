@@ -137,7 +137,7 @@ struct MainView: View {
         }
         guard model.wantsAnyHiding else {
             return StatusHeader(title: "Disbar is off", message: "macOS shows the Live Activity for every app.",
-                                symbol: nil, color: .secondary)
+                                symbol: "checkmark.circle.fill", color: .green)
         }
         if !model.protectionOverrideAllowed && !model.showsMenuBarIcon {
             // Without Protection Override Disbar can't read the menu bar, so it can't confirm the icon.

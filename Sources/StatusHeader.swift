@@ -35,8 +35,14 @@ struct StatusHeader: View {
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
                     if inProgress {
-                        ProgressView()
-                            .controlSize(.mini)
+                        // Sized and aligned by an invisible checkmark, so the text doesn't move
+                        // when the spinner turns into a symbol or back.
+                        Image(systemName: "checkmark.circle.fill")
+                            .hidden()
+                            .overlay {
+                                ProgressView()
+                                    .controlSize(.mini)
+                            }
                     } else if let symbol {
                         Image(systemName: symbol)
                             .foregroundStyle(color)

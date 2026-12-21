@@ -211,6 +211,11 @@ final class MenuBarHidingManager {
         ControlCenterMenuBarHider.shared.hidesIcon = holdingIcon ? false : effectiveHidesIcon
         guard isActive else {
             ControlCenterMenuBarHider.shared.stopWatchers()
+            // Nothing to keep hidden, but Live Activities Disbar hid earlier (or a change made
+            // without access) must still come back, at launch and once access is granted.
+            if hasCompletedOnboarding && ProtectionOverrideManager.mode == .shown {
+                ProtectionOverrideManager.applyInBackground()
+            }
             return
         }
         start(forceRestart: forceReapply)

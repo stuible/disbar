@@ -315,7 +315,7 @@ enum ProtectionOverrideManager {
     }
 
     /// Applies the current mode in the background: All Apps hides every detected client, Selected
-    /// Apps hides only new ones (when "New apps" is on). Disbar itself is always hidden. Calls that
+    /// Apps hides only new ones (when "New apps" is on), Shown brings back what Disbar hid. Disbar itself is always hidden. Calls that
     /// arrive while one is already waiting to run are folded into it, so bursts of events cost one pass.
     static func applyInBackground() {
         guard isPrivateAPIAvailable else { return }
@@ -333,7 +333,7 @@ enum ProtectionOverrideManager {
             case .selectedApps:
                 hideNewClients()
             case .shown:
-                rememberKnown(detectedClients().map(\.id))
+                showHiddenByDisbar(checkAccess: true)
             }
         }
     }
@@ -499,11 +499,11 @@ enum ProtectionOverrideManager {
 
     /// Shown: shows the apps Disbar hid. Apps that were hidden before Disbar stay hidden, since
     /// in this mode Disbar leaves the Live Activity alone.
-    private static func showHiddenByDisbar() {
+    private static func showHiddenByDisbar(checkAccess: Bool = false) {
         rememberKnown(detectedClients().map(\.id))
         let originals = UserDefaults.standard.dictionary(forKey: originalsKey) as? [String: Bool] ?? [:]
         guard let saved = persistedHiddenClients() else { return }
-        setClients(saved.filter { originals[$0] == false }, hidden: false)
+        setClients(saved.filter { originals[$0] == false }, hidden: false, checkAccess: checkAccess)
     }
 
     private static func setAllDetected(_ hidden: Bool, includingSelf: Bool, checkAccess: Bool = false) {

@@ -32,7 +32,7 @@
 1. **Install:** open the DMG and drag **Disbar** to **Applications**.
 2. **Open Disbar** and follow the three setup steps:
    - **Allow access:** click **Allow…** next to each settings file, then **Allow** in the window that opens. If macOS asks about data from other apps, click **Allow**. No Full Disk Access needed.
-   - **System & App Protection Override (optional):** lets Disbar check that the icon is gone. Click **Open Settings…**, add Disbar with **+**, click **OK** next to each item, then **Allow System & App Protection Override**.
+   - **System & App Protection Override (recommended):** lets Disbar confirm the menu bar icon is gone, remove it again right away if it returns, and tell trusted from untrusted apps. Without it, Disbar still hides the icon using macOS's log, but can't confirm it on screen. Click **Open Settings…**, add Disbar with **+**, click **OK** next to each item, then **Allow System & App Protection Override**.
    - **Choose what to hide:** the Live Activity for all apps or only the ones you pick, plus the menu bar icon.
 
 Disbar only changes two of macOS's own settings files: Control Center's menu bar list (`~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences`) and the list of apps with a hidden Live Activity (`~/Library/Preferences/com.apple.universalaccess.plist`). Nothing leaves your Mac.
@@ -47,7 +47,7 @@ Disbar only changes two of macOS's own settings files: Control Center's menu bar
 - **Check the status line** at the top of Disbar's window. It says what Disbar is hiding, or what needs attention, with one button to fix it.
 - **Access missing or revoked:** choose **Disbar › Permissions…** to reopen the access step and click **Allow…** again.
 - **Can't select a file when allowing access:** open **Can't select a file? Use Full Disk Access instead** in that step and follow the steps there.
-- **Icon came back after a reboot:** allow System & App Protection Override so Disbar can notice and remove it automatically.
+- **Icon came back after a reboot, or the status says "can't confirm":** allow System & App Protection Override so Disbar can see the menu bar and confirm the icon is gone. Without it, Disbar removes the icon after login, wake and MenuBarAgent restarts using macOS's log, but can't check the screen.
 
 ### Uninstalling
 
@@ -60,7 +60,7 @@ On macOS 27.3 and later, apps granted **System & App Protection Override** (form
 ### How Disbar Works
 
 - **Hide Live Activity:** calls `_AXAPIUsageSetLiveActivityHiddenForClient` in `/usr/lib/libAccessibility.dylib` for each app macOS lists as a Protection Override client: every app, or only the ones you choose. **Shown** leaves Live Activities alone. While either the Live Activity or the menu bar icon is hidden, Disbar follows the public unified log (`MenuBarAgent` Live Activity events) to catch new apps within a second or two, with a 15-second check as a backup.
-- **Hide Fallback Menu Bar Icon:** uses `CFPreferences` to turn off `AXVisualSupportAgent`’s status item in both user-wide and Mac-specific preferences. In Control Center’s `trackedApplications` list, Disbar changes only `isAllowed` for an existing entry, preserving its other settings. If the icon still shows, Disbar briefly marks it as allowed and then not allowed again while `MenuBarAgent` is running. `MenuBarAgent` treats that change as the user removing the icon, so no ⌘-drag is needed. When you hide a Live Activity yourself, or after the Mac wakes, Disbar removes the icon as soon as it appears.
+- **Hide Fallback Menu Bar Icon:** uses `CFPreferences` to turn off `AXVisualSupportAgent`’s status item in both user-wide and Mac-specific preferences. In Control Center’s `trackedApplications` list, Disbar changes only `isAllowed` for an existing entry, preserving its other settings. If the icon still shows, Disbar briefly marks it as allowed and then not allowed again while `MenuBarAgent` is running. `MenuBarAgent` treats that change as the user removing the icon, so no ⌘-drag is needed. When you hide a Live Activity yourself, or after the Mac wakes, Disbar removes the icon as soon as it appears. With Protection Override allowed, Disbar checks the menu bar directly (Accessibility). Without it, Disbar watches `MenuBarAgent`'s status-item scene events in the unified log and treats the icon's scenes being unregistered after the flip as confirmation. That's a strong hint, not a look at the screen, so the window says "can't confirm".
 - **Access to just two settings files:** both are protected by macOS. Choosing each one in an Open panel inside Disbar gives Disbar access to only that file or folder, and Control Center's folder also gets macOS's "data from other apps" permission. macOS remembers both, and Disbar also keeps a security-scoped bookmark for each. The folder chooser under System Settings › Full Disk Access is a different route that refuses these locations, so earlier versions required Full Disk Access ([#11](https://github.com/stuible/disbar/issues/11)). AXVisualSupportAgent's Mac-specific preferences need no permission.
 - **Everything else keeps working:** Focus, Live Activities from other apps, and Clock → Notification Center all work normally.
 - **SIP stays enabled:** Disbar never modifies system files or requires disabling System Integrity Protection.

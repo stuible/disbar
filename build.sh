@@ -68,7 +68,7 @@ swiftc \
     -F "$SPARKLE_DIR" \
     -framework Sparkle \
     -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
-    "$ROOT_DIR"/Sources/*.swift \
+    "$ROOT_DIR"/Sources/*/*.swift \
     -o "$MACOS_DIR/$APP_NAME"
 
 # Prefer Developer ID Application (supports hardened runtime & notarization),

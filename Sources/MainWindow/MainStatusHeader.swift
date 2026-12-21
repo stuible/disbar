@@ -81,7 +81,12 @@ struct MainStatusHeader: View {
                                 action: .init(title: "Open Login Items…") { LoginItemManager.openLoginItemsSettings() })
         }
         guard model.wantsAnyHiding else {
-            return StatusHeader(title: "Disbar disabled", message: "macOS shows the Live Activity for every app.",
+            if model.hidesRecordingPill {
+                return StatusHeader(title: "Disbar enabled",
+                                    message: "Only the screen recording Live Activity is hidden.",
+                                    symbol: "checkmark.circle.fill", color: .green)
+            }
+            return StatusHeader(title: "Disbar disabled", message: "macOS shows the Protection Override Live Activity for every app.",
                                 symbol: "checkmark.circle.fill", color: .green)
         }
         if !model.protectionOverrideAllowed && !model.showsMenuBarIcon && model.untrustedInControl.isEmpty {
@@ -105,11 +110,11 @@ struct MainStatusHeader: View {
 
     private var onMessage: String {
         switch (model.indicator, model.audience) {
-        case (.none, _): "Live Activities and the menu bar icon are hidden."
-        case (.menuBarIcon, .allApps): "Live Activities are hidden. Apps show the menu bar icon instead."
+        case (.none, _): "The Protection Override Live Activity and menu bar icon are hidden."
+        case (.menuBarIcon, .allApps): "Protection Override Live Activities are hidden. Apps show the menu bar icon instead."
         case (.menuBarIcon, .untrustedApps): "Trusted apps stay quiet. Other apps show the menu bar icon."
         case (.liveActivity, .untrustedApps): "Trusted apps stay quiet. Other apps show the Live Activity."
-        case (.liveActivity, .allApps): "macOS shows the Live Activity for every app."
+        case (.liveActivity, .allApps): "macOS shows the Protection Override Live Activity for every app."
         }
     }
 }

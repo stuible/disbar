@@ -85,6 +85,7 @@ extension ControlCenterMenuBarHider {
         testHiddenClients()
         #if DISBAR_TEST
         await testEarlyClientDetection()
+        await testScreenRecordingPill()
         await ControlCenterMenuBarHider.testRestore()
         #endif
         let old = Process()
@@ -273,6 +274,61 @@ func testHiddenClients() {
 }
 
 #if DISBAR_TEST
+/// Uses a throwaway domain, never com.apple.liveactivitiesd.
+func testScreenRecordingPill() async {
+    typealias Pill = ScreenRecordingPill
+    func defaults(_ arguments: [String]) -> String {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/defaults")
+        process.arguments = arguments
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = FileHandle.nullDevice
+        try! process.run()
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        return String(decoding: data, as: UTF8.self)
+    }
+    func records() -> [String: Int] {
+        let saved = try? PropertyListSerialization.propertyList(
+            from: Data(defaults(["export", Pill.domain, "-"]).utf8), format: nil) as? [String: Any]
+        return saved?[Pill.recordsKey] as? [String: Int] ?? [:]
+    }
+    func write(_ id: String, _ value: Int) {
+        _ = defaults(["write", Pill.domain, Pill.recordsKey, "-dict-add", id, "-int", String(value)])
+    }
+    defer {
+        _ = defaults(["delete", Pill.domain])
+        UserDefaults.standard.removePersistentDomain(forName: ProcessInfo.processInfo.processName)
+    }
+
+    // No records at all, as on a fresh macOS 27.3.
+    precondition(Pill.setHidden(true) && records() == [Pill.clientID: 0])
+    precondition(Pill.setHidden(true) && Pill.setHidden(false) && records().isEmpty)
+
+    // Other apps' entries survive hiding and restoring.
+    write("com.example.other", 0)
+    precondition(Pill.setHidden(true) && records() == [Pill.clientID: 0, "com.example.other": 0])
+    precondition(Pill.setHidden(false) && records() == ["com.example.other": 0])
+
+    // An existing entry goes back to its own value.
+    write(Pill.clientID, 1)
+    precondition(Pill.setHidden(true))
+    let undone = await Pill.restore()
+    precondition(undone && records() == [Pill.clientID: 1, "com.example.other": 0])
+
+    // Uninstall leaves a pill the user hid without Disbar alone.
+    write(Pill.clientID, 0)
+    let untouched = await Pill.restore()
+    precondition(untouched && records()[Pill.clientID] == 0)
+
+    // Records in an unknown format are never overwritten.
+    _ = defaults(["write", Pill.domain, Pill.recordsKey, "-string", "unknown"])
+    precondition(!Pill.setHidden(true))
+    precondition(defaults(["read", Pill.domain, Pill.recordsKey]) == "unknown\n")
+    print("PASS: screen recording pill hides, restores and keeps other apps' records")
+}
+
 extension ControlCenterMenuBarHider {
     static func testRestore() async {
         let target = "org.disbar.fixture.\(getpid())"

@@ -7,7 +7,8 @@ enum Uninstaller {
             ControlCenterMenuBarHider.shared.restorePreferences { continuation.resume(returning: $0) }
         }
         let activitiesOK = await ProtectionOverrideManager.restore()
-        return menuOK && activitiesOK
+        let recordingOK = await ScreenRecordingPill.restore()
+        return menuOK && activitiesOK && recordingOK
     }
 
     static func confirmAndUninstall() {

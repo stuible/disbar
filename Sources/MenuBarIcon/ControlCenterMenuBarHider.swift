@@ -630,7 +630,11 @@ final class ControlCenterMenuBarHider {
 
     /// Flip the live allowlist only after repeated AX hits on the target icon.
     private func removeIconIfVisible(manual: Bool) {
-        guard isRunning || manual, hidesIcon else { return }
+        guard isRunning || manual, hidesIcon else {
+            // A trigger from while the icon was meant to show is stale once it should hide again.
+            blindFlipPending = nil
+            return
+        }
         guard AXIsProcessTrusted() else {
             removeIconViaLogFallback(manual: manual)
             return
@@ -997,7 +1001,11 @@ final class ControlCenterMenuBarHider {
                                 self.ensureHidden()
                             }
                         }
-                    case .unknown, .noIcon, .cancelled:
+                    case .unknown:
+                        // Unconfirmed flips back off too, so a detached log stream or new log wording
+                        // can't flash the icon on every 15 s check.
+                        if !manual { self.pacing.flipped(at: self.uptime) }
+                    case .noIcon, .cancelled:
                         break
                     }
                     // Something new showed up while this flip ran.

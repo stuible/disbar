@@ -374,15 +374,16 @@ enum ProtectionOverrideManager {
         }
     }
 
-    /// Live Activity for untrusted apps: hides it for `trusted` and shows it for every other app
-    /// Disbar knows about, read from disk so apps hidden in the meantime count too. Disbar stays hidden.
+    /// Live Activity for untrusted apps: hides it for `trusted` and shows it again for every other app
+    /// Disbar hid, read from disk so apps hidden in the meantime count too. Disbar stays hidden.
     static func applyTrustInBackground(_ trusted: Set<String>, completion: @escaping @MainActor @Sendable ([DetectedClient]) -> Void) {
         queue.async {
             if canWrite && !restoring.withLock({ $0 }) && isPrivateAPIAvailable,
                let hidden = persistedHiddenClients() {
                 let me = Bundle.main.bundleIdentifier
-                let known = Set(detectedClients().map(\.id)).union(hidden)
-                let show = known.subtracting(trusted).filter { $0 != me }
+                // Only apps Disbar hid come back: one the user hid before Disbar stays hidden.
+                let originals = UserDefaults.standard.dictionary(forKey: originalsKey) as? [String: Bool] ?? [:]
+                let show = Set(hidden).subtracting(trusted).filter { $0 != me && originals[$0] == false }
                 setClients(Array(trusted).sorted(), hidden: true)
                 setClients(Array(show).sorted(), hidden: false)
             }
@@ -462,6 +463,15 @@ enum ProtectionOverrideManager {
         queue.async { DispatchQueue.main.async(execute: body) }
     }
 
+    /// Reads the saved hidden list in the background (after any pending writes) and returns it on main,
+    /// or nil if the read fails.
+    static func loadPersistedHiddenClients(completion: @escaping @MainActor @Sendable ([String]?) -> Void) {
+        queue.async {
+            let hidden = persistedHiddenClients()
+            DispatchQueue.main.async { completion(hidden) }
+        }
+    }
+
     /// Reads the client list in the background (after any pending writes) and returns it on main.
     static func loadDetectedClients(completion: @escaping @MainActor @Sendable ([DetectedClient]) -> Void) {
         queue.async {
@@ -499,11 +509,19 @@ enum ProtectionOverrideManager {
 
     /// Shown: shows the apps Disbar hid. Apps that were hidden before Disbar stay hidden, since
     /// in this mode Disbar leaves the Live Activity alone.
+    /// Each app is shown once: its original is then dropped, so if the user hides it later in System
+    /// Settings, the next launch leaves it hidden.
     private static func showHiddenByDisbar(checkAccess: Bool = false) {
         rememberKnown(detectedClients().map(\.id))
-        let originals = UserDefaults.standard.dictionary(forKey: originalsKey) as? [String: Bool] ?? [:]
+        let defaults = UserDefaults.standard
+        var originals = defaults.dictionary(forKey: originalsKey) as? [String: Bool] ?? [:]
         guard let saved = persistedHiddenClients() else { return }
-        setClients(saved.filter { originals[$0] == false }, hidden: false, checkAccess: checkAccess)
+        let ids = saved.filter { originals[$0] == false }
+        guard let after = setClients(ids, hidden: false, checkAccess: checkAccess) else { return }
+        let shown = ids.filter { !after.contains($0) }
+        guard !shown.isEmpty else { return }
+        for id in shown { originals[id] = nil }
+        defaults.set(originals, forKey: originalsKey)
     }
 
     private static func setAllDetected(_ hidden: Bool, includingSelf: Bool, checkAccess: Bool = false) {

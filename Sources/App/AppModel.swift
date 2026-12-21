@@ -102,11 +102,7 @@ final class AppModel {
             // The list mirrors the Live Activity flags while that mode is on (applyClients). Before the
             // first load, or for someone upgrading from Selected Apps, read the flags from disk.
             if mode == .selectedApps && !trustPushPending && (!clientsLoaded || !TrustStore.hasTrusted) {
-                let me = Bundle.main.bundleIdentifier
-                // A failed read keeps the trust Disbar already has rather than clearing it.
-                if let hidden = ProtectionOverrideManager.persistedHiddenClients() {
-                    TrustStore.trusted = Set(hidden.filter { $0 != me && !removedClients.contains($0) })
-                }
+                seedTrustFromHiddenFlags()
             } else if !TrustStore.hasTrusted {
                 TrustStore.trusted = []
             }
@@ -166,6 +162,21 @@ final class AppModel {
                 try? await Task.sleep(for: .milliseconds(500))
                 guard self.changeGeneration == generation else { return }
             }
+        }
+    }
+
+    /// Trust becomes the saved Live Activity flags. The read runs on the write queue, so it sees every
+    /// switch change queued before it, and finishes before the mode change `apply` queues next.
+    /// A failed read, or trust changed in the window meanwhile, keeps the trust Disbar has.
+    private func seedTrustFromHiddenFlags() {
+        let before = TrustStore.trusted
+        let removed = removedClients
+        ProtectionOverrideManager.loadPersistedHiddenClients { [weak self] hidden in
+            guard let self, let hidden, TrustStore.trusted == before else { return }
+            let me = Bundle.main.bundleIdentifier
+            TrustStore.trusted = Set(hidden.filter { $0 != me && !removed.contains($0) })
+            self.update(\.trustedIDs, to: TrustStore.trusted)
+            self.refreshUntrustedInControl()
         }
     }
 

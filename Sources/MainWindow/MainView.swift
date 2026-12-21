@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The Disbar window after setup: a status header, the Protection Override Indicator picker,
-/// General, and (for Untrusted Apps) the Trusted Apps list.
+/// Screen Recording, General, and (for Untrusted Apps) the Trusted Apps list.
 struct MainView: View {
     let model: AppModel
 
@@ -12,6 +12,7 @@ struct MainView: View {
                     MainStatusHeader(model: model)
                 }
                 IndicatorSection(model: model)
+                ScreenRecordingSection(model: model)
                 GeneralSection(model: model)
                 if model.showsTrustedApps {
                     SelectedAppsSection(model: model)

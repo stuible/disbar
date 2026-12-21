@@ -13,6 +13,6 @@ trap cleanup EXIT
 # Keep test-only access to the private budget out of the app.
 cat Sources/MenuBarIcon/ControlCenterMenuBarHider.swift Tests/MenuBarPacing.swift > "$tmp/Hider.swift"
 swiftc -D DISBAR_TEST -parse-as-library "$tmp/Hider.swift" Sources/MenuBarIcon/{ControlCenterAllowlist,MenuBarPacing,RestartMonitor}.swift \
-  Sources/LiveActivity/{LiveActivityLogWatcher,LogEvent,WakeSignals,LiveActivityClientWatcher,DisplayInUseStateObserver,ProtectionOverrideManager,DetectedClient,LiveActivityMode}.swift \
+  Sources/LiveActivity/{LiveActivityLogWatcher,LogEvent,WakeSignals,LiveActivityClientWatcher,DisplayInUseStateObserver,ProtectionOverrideManager,DetectedClient,LiveActivityMode,ScreenRecordingPill}.swift \
   Sources/App/{FileAccess,OnlyTarget,Indicator,IndicatorAudience,TrustStore}.swift -o "$tmp/org.disbar.tests.$$"
 "$tmp/org.disbar.tests.$$"

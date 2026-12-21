@@ -105,10 +105,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         settingsWindow?.delegate = nil
         settingsWindow = nil
         if !MenuBarHidingManager.shared.isActive {
-            // Live Activity or menu bar changes may still be saving; quit once both queues finish.
+            // Live Activity or menu bar changes may still be saving; quit once every queue finishes.
             ProtectionOverrideManager.afterPendingWrites {
                 ControlCenterMenuBarHider.shared.afterPendingWrites {
-                    NSApp.terminate(nil)
+                    ScreenRecordingPill.afterPendingWrites {
+                        NSApp.terminate(nil)
+                    }
                 }
             }
             return

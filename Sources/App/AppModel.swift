@@ -52,6 +52,11 @@ final class AppModel {
     private(set) var menuBarError: String?
     private(set) var isUnsupported = false
     private(set) var removedClients = ProtectionOverrideManager.removedClients
+    private(set) var hidesRecordingPill = false
+    private(set) var recordingPillReadable = true
+    private(set) var recordingPillFailed = false
+    /// Changes still being saved: a state read before them must not flip the switch back.
+    @ObservationIgnored private var recordingPillWrites = 0
 
     var hideNewApps = UserDefaults.standard.bool(forKey: ProtectionOverrideManager.hideNewAppsKey) {
         didSet {
@@ -329,6 +334,25 @@ final class AppModel {
         MenuBarHidingManager.shared.hidesMenuBarIcon = !shows
     }
 
+    func setHidesRecordingPill(_ hides: Bool) {
+        update(\.hidesRecordingPill, to: hides, animated: true)
+        recordingPillWrites += 1
+        ScreenRecordingPill.setHiddenInBackground(hides) { [weak self] saved in
+            guard let self else { return }
+            self.recordingPillWrites -= 1
+            self.update(\.recordingPillFailed, to: !saved)
+            self.refreshRecordingPill()
+        }
+    }
+
+    private func refreshRecordingPill() {
+        ScreenRecordingPill.load { [weak self] hidden in
+            guard let self, self.recordingPillWrites == 0 else { return }
+            self.update(\.recordingPillReadable, to: hidden != nil)
+            self.update(\.hidesRecordingPill, to: hidden ?? false, animated: true)
+        }
+    }
+
     func setOpenAtLogin(_ enabled: Bool) {
         LoginItemManager.setEnabled(enabled)
         let status = LoginItemManager.status
@@ -433,6 +457,7 @@ final class AppModel {
             let removed = ProtectionOverrideManager.removedClients
             self.update(\.removedClients, to: removed)
         }
+        refreshRecordingPill()
         let currentMode = ProtectionOverrideManager.mode
         update(\.mode, to: currentMode)
         let showsIcon = !MenuBarHidingManager.shared.hidesMenuBarIcon

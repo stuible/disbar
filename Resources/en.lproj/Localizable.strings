@@ -25,6 +25,7 @@
 "nothing" = "nothing";
 "the menu bar icon" = "the menu bar icon";
 "the Live Activity" = "the Live Activity";
+"Protection Override menu bar icon" = "Protection Override menu bar icon";
 "All Apps" = "All Apps";
 "Untrusted Apps" = "Untrusted Apps";
 
@@ -110,7 +111,11 @@
 "macOS shows the Live Activity for every app." = "macOS shows the Live Activity for every app.";
 "Disbar hides the menu bar icon automatically, but can't confirm it's gone without Protection Override." = "Disbar hides the menu bar icon automatically, but can't confirm it's gone without Protection Override.";
 "%@ isn't trusted, so %@ is showing." = "%@ isn't trusted, so %@ is showing.";
+"%@ isn't trusted, so the menu bar icon is showing." = "%@ isn't trusted, so the menu bar icon is showing.";
+"%@ isn't trusted, so the Live Activity is showing." = "%@ isn't trusted, so the Live Activity is showing.";
 "%@ and %d more aren't trusted, so %@ is showing." = "%@ and %d more aren't trusted, so %@ is showing.";
+"%@ and %lld more aren't trusted, so the menu bar icon is showing." = "%@ and %lld more aren't trusted, so the menu bar icon is showing.";
+"%@ and %lld more aren't trusted, so the Live Activity is showing." = "%@ and %lld more aren't trusted, so the Live Activity is showing.";
 "Live Activities and the menu bar icon are hidden." = "Live Activities and the menu bar icon are hidden.";
 "Live Activities are hidden. Apps show the menu bar icon instead." = "Live Activities are hidden. Apps show the menu bar icon instead.";
 "Trusted apps stay quiet. Other apps show the menu bar icon." = "Trusted apps stay quiet. Other apps show the menu bar icon.";
@@ -122,10 +127,14 @@
 "Trusted Apps" = "Trusted Apps";
 "Trust new apps automatically" = "Trust new apps automatically";
 "Off: apps Disbar hasn't seen yet show %@." = "Off: apps Disbar hasn't seen yet show %@.";
+"Off: apps Disbar hasn't seen yet show the menu bar icon." = "Off: apps Disbar hasn't seen yet show the menu bar icon.";
+"Off: apps Disbar hasn't seen yet show the Live Activity." = "Off: apps Disbar hasn't seen yet show the Live Activity.";
 "Remove from List" = "Remove from List";
 "Turn an app on to trust it. Trusted apps never show an indicator." = "Turn an app on to trust it. Trusted apps never show an indicator.";
 "menu bar icon" = "menu bar icon";
 "Using Protection Override now · %@ showing" = "Using Protection Override now · %@ showing";
+"Using Protection Override now · menu bar icon showing" = "Using Protection Override now · menu bar icon showing";
+"Using Protection Override now · Live Activity showing" = "Using Protection Override now · Live Activity showing";
 "Using Protection Override now" = "Using Protection Override now";
 "Last used %@" = "Last used %@";
 

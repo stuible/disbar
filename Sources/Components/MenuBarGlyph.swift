@@ -44,7 +44,7 @@ struct MenuBarGlyph: View {
             Image(nsImage: image)
                 .resizable()
                 .scaledToFit()
-                .accessibilityLabel("Protection Override menu bar icon")
+                .accessibilityLabel(L10n.tr("Protection Override menu bar icon"))
         } else {
             Image(systemName: "menubar.rectangle")
                 .resizable()

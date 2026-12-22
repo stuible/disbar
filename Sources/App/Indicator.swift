@@ -14,18 +14,18 @@ enum Indicator: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .none: "None"
-        case .menuBarIcon: "Menu Bar Icon"
-        case .liveActivity: "Live Activity"
+        case .none: L10n.tr("None")
+        case .menuBarIcon: L10n.tr("Menu Bar Icon")
+        case .liveActivity: L10n.tr("Live Activity")
         }
     }
 
     /// Lowercase, for sentences.
     var noun: String {
         switch self {
-        case .none: "nothing"
-        case .menuBarIcon: "the menu bar icon"
-        case .liveActivity: "the Live Activity"
+        case .none: L10n.tr("nothing")
+        case .menuBarIcon: L10n.tr("the menu bar icon")
+        case .liveActivity: L10n.tr("the Live Activity")
         }
     }
 }

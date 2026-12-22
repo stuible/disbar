@@ -9,7 +9,7 @@ struct AccessAllowControl: View {
         if granted {
             StatusDetail.allowed(true)
         } else {
-            Button("Allow…", action: allow)
+            Button(L10n.tr("Allow…"), action: allow)
         }
     }
 }

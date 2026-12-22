@@ -12,7 +12,7 @@ struct ChooseStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SetupHeader(title: "Choose What You See", subtitle: "You can change this any time from the Disbar window.")
+            SetupHeader(title: L10n.tr("Choose What You See"), subtitle: L10n.tr("You can change this any time from the Disbar window."))
                 .padding(.horizontal, 24)
             Form {
                 Section {
@@ -21,12 +21,12 @@ struct ChooseStep: View {
                         Picker(selection: $audience) {
                             ForEach(IndicatorAudience.allCases) { Text($0.title).tag($0) }
                         } label: {
-                            FormRowLabel(title: "Show it for", subtitle: audienceSubtitle)
+                            FormRowLabel(title: L10n.tr("Show it for"), subtitle: audienceSubtitle)
                         }
                         .pickerStyle(.menu)
                     }
                 } header: {
-                    Text("Protection Override Indicator")
+                    Text(L10n.tr("Protection Override Indicator"))
                 } footer: {
                     Text(footer)
                         .font(.subheadline)
@@ -34,7 +34,7 @@ struct ChooseStep: View {
                 }
                 Section {
                     Toggle(isOn: $openAtLogin) {
-                        FormRowLabel(title: "Open at login", subtitle: "Keeps your choice in place after you restart.") {
+                        FormRowLabel(title: L10n.tr("Open at login"), subtitle: L10n.tr("Keeps your choice in place after you restart.")) {
                             IconTile("power", color: .gray)
                         }
                     }
@@ -43,7 +43,7 @@ struct ChooseStep: View {
             .formStyle(.grouped)
             .scrollDisabled(true)
             .fitToContent()
-            SetupFooter(step: .choose, primary: "Done", onBack: onBack) {
+            SetupFooter(step: .choose, primary: L10n.tr("Done"), onBack: onBack) {
                 model.setOpenAtLogin(openAtLogin)
                 // Saved before onboarding completes (which starts background work), so nothing runs
                 // with the defaults first.
@@ -58,19 +58,19 @@ struct ChooseStep: View {
     }
 
     private var audienceSubtitle: String? {
-        audience == .untrustedApps ? "Apps you trust stay quiet." : nil
+        audience == .untrustedApps ? L10n.tr("Apps you trust stay quiet.") : nil
     }
 
     private var footer: String {
         switch (indicator, audience) {
         case (.none, _):
-            "Nothing appears when an app uses Protection Override. Recommended."
+            L10n.tr("Nothing appears when an app uses Protection Override. Recommended.")
         case (_, .untrustedApps):
-            "Apps show up in the Disbar window once they use Protection Override. Turn them on there to trust them."
+            L10n.tr("Apps show up in the Disbar window once they use Protection Override. Turn them on there to trust them.")
         case (.menuBarIcon, .allApps):
-            "Live Activities stay hidden, and the menu bar icon appears for every app."
+            L10n.tr("Live Activities stay hidden, and the menu bar icon appears for every app.")
         case (.liveActivity, .allApps):
-            "Disbar leaves the Live Activity as macOS shows it."
+            L10n.tr("Disbar leaves the Live Activity as macOS shows it.")
         }
     }
 }

@@ -1,0 +1,186 @@
+/* Language */
+"System Default" = "System Default";
+"Language" = "Language";
+
+/* Main Menu */
+"About Disbar" = "About Disbar";
+"Check for Updates…" = "Check for Updates…";
+"Settings…" = "Settings…";
+"Permissions…" = "Permissions…";
+"Uninstall Disbar…" = "Uninstall Disbar…";
+"Hide Disbar" = "Hide Disbar";
+"Quit Disbar" = "Quit Disbar";
+"Window" = "Window";
+"Close" = "Close";
+"Minimize" = "Minimize";
+"Help" = "Help";
+"Disbar Help" = "Disbar Help";
+"Release Notes" = "Release Notes";
+"Report an Issue…" = "Report an Issue…";
+
+/* Indicator & Audience */
+"None" = "None";
+"Menu Bar Icon" = "Menu Bar Icon";
+"Live Activity" = "Live Activity";
+"nothing" = "nothing";
+"the menu bar icon" = "the menu bar icon";
+"the Live Activity" = "the Live Activity";
+"All Apps" = "All Apps";
+"Untrusted Apps" = "Untrusted Apps";
+
+/* Status Detail */
+"Allowed" = "Allowed";
+"Off" = "Off";
+"Incomplete" = "Incomplete";
+
+/* App Mover */
+"Move Disbar to your Applications folder?" = "Move Disbar to your Applications folder?";
+"macOS only lets Disbar keep its permissions and start at login when it runs from Applications. Disbar will move itself and reopen." = "macOS only lets Disbar keep its permissions and start at login when it runs from Applications. Disbar will move itself and reopen.";
+"Move to Applications" = "Move to Applications";
+"Quit" = "Quit";
+"Couldn't move Disbar" = "Couldn't move Disbar";
+"Please drag Disbar into your Applications folder in Finder, then open it from there.\n\n%@" = "Please drag Disbar into your Applications folder in Finder, then open it from there.\n\n%@";
+
+/* File Access */
+"Allow" = "Allow";
+"Allow…" = "Allow…";
+"Allow Access to Menu Bar Settings" = "Allow Access to Menu Bar Settings";
+"Click Allow to choose this “Preferences” folder. Disbar changes only Control Center’s menu bar list." = "Click Allow to choose this “Preferences” folder. Disbar changes only Control Center’s menu bar list.";
+"Allow Access to Live Activity Settings" = "Allow Access to Live Activity Settings";
+"Select “com.apple.universalaccess.plist”, then click Allow." = "Select “com.apple.universalaccess.plist”, then click Allow.";
+
+/* Uninstaller */
+"Uninstall Disbar?" = "Uninstall Disbar?";
+"Disbar will put the Protection Override menu bar icon and Live Activities back the way macOS had them, remove itself from Login Items, and move itself to the Trash.\n\nYou can also remove Disbar’s file access and System & App Protection Override in System Settings › Privacy & Security afterwards." = "Disbar will put the Protection Override menu bar icon and Live Activities back the way macOS had them, remove itself from Login Items, and move itself to the Trash.\n\nYou can also remove Disbar’s file access and System & App Protection Override in System Settings › Privacy & Security afterwards.";
+"Uninstall" = "Uninstall";
+"Cancel" = "Cancel";
+"Could not restore all settings" = "Could not restore all settings";
+"Check Disbar’s access to its settings files, then reopen Disbar and try uninstalling again. Your saved settings have been kept." = "Check Disbar’s access to its settings files, then reopen Disbar and try uninstalling again. Your saved settings have been kept.";
+"Settings were restored, but Disbar couldn’t be moved to the Trash" = "Settings were restored, but Disbar couldn’t be moved to the Trash";
+"Drag Disbar to the Trash in Finder to finish uninstalling.\n\n%@" = "Drag Disbar to the Trash in Finder to finish uninstalling.\n\n%@";
+
+/* Add App Panel */
+"Add" = "Add";
+"Choose an app to trust. Trusted apps never show an indicator." = "Choose an app to trust. Trusted apps never show an indicator.";
+
+/* General Section */
+"General" = "General";
+"Open at login" = "Open at login";
+"Allow Disbar in Login Items." = "Allow Disbar in Login Items.";
+"Settings file access" = "Settings file access";
+"Protection Override" = "Protection Override";
+
+/* Indicator Section */
+"Protection Override Indicator" = "Protection Override Indicator";
+"Show it for" = "Show it for";
+"Trusted apps, listed below, never show it." = "Trusted apps, listed below, never show it.";
+"Not supported on this version of macOS." = "Not supported on this version of macOS.";
+"Disbar can't hide the menu bar icon on macOS %d.%d yet." = "Disbar can't hide the menu bar icon on macOS %d.%d yet.";
+"Allow access to Disbar's settings files to change this." = "Allow access to Disbar's settings files to change this.";
+"The menu bar icon is what macOS shows when a Live Activity is hidden." = "The menu bar icon is what macOS shows when a Live Activity is hidden.";
+
+/* Main Footer */
+"Closing this window keeps Disbar running in the background." = "Closing this window keeps Disbar running in the background.";
+"Closing this window quits Disbar." = "Closing this window quits Disbar.";
+
+/* Main Status Header */
+"macOS %d.%d isn't supported yet" = "macOS %d.%d isn't supported yet";
+"Disbar can't hide the menu bar icon here. An update is on the way." = "Disbar can't hide the menu bar icon here. An update is on the way.";
+"Allow Access…" = "Allow Access…";
+"Disbar needs attention" = "Disbar needs attention";
+"Disbar lost access to its settings files, so the icon may come back." = "Disbar lost access to its settings files, so the icon may come back.";
+"The Live Activity can't be hidden" = "The Live Activity can't be hidden";
+"Allow access to the Live Activity settings so Disbar can save this." = "Allow access to the Live Activity settings so Disbar can save this.";
+"The menu bar icon can't be hidden" = "The menu bar icon can't be hidden";
+"Allow access to the menu bar settings so Disbar can change it." = "Allow access to the menu bar settings so Disbar can change it.";
+"Disbar needs access" = "Disbar needs access";
+"Allow access to both settings files to change what you see." = "Allow access to both settings files to change what you see.";
+"Try Again" = "Try Again";
+"Disbar enabled" = "Disbar enabled";
+"Disbar disabled" = "Disbar disabled";
+"Applying your change…" = "Applying your change…";
+"Hiding the menu bar icon… macOS is showing it right now." = "Hiding the menu bar icon… macOS is showing it right now.";
+"Hiding the menu bar icon in the background…" = "Hiding the menu bar icon in the background…";
+"Disbar tried removing the menu bar icon, but macOS never reported it gone. Allow Protection Override so Disbar can check the menu bar directly." = "Disbar tried removing the menu bar icon, but macOS never reported it gone. Allow Protection Override so Disbar can check the menu bar directly.";
+"Allow Protection Override…" = "Allow Protection Override…";
+"The menu bar icon is still showing. Disbar couldn't remove it and will keep trying every few minutes." = "The menu bar icon is still showing. Disbar couldn't remove it and will keep trying every few minutes.";
+"Open at login needs approval" = "Open at login needs approval";
+"Allow Disbar in Login Items so it keeps working after a restart." = "Allow Disbar in Login Items so it keeps working after a restart.";
+"Open Login Items…" = "Open Login Items…";
+"macOS shows the Live Activity for every app." = "macOS shows the Live Activity for every app.";
+"Disbar hides the menu bar icon automatically, but can't confirm it's gone without Protection Override." = "Disbar hides the menu bar icon automatically, but can't confirm it's gone without Protection Override.";
+"%@ isn't trusted, so %@ is showing." = "%@ isn't trusted, so %@ is showing.";
+"%@ and %d more aren't trusted, so %@ is showing." = "%@ and %d more aren't trusted, so %@ is showing.";
+"Live Activities and the menu bar icon are hidden." = "Live Activities and the menu bar icon are hidden.";
+"Live Activities are hidden. Apps show the menu bar icon instead." = "Live Activities are hidden. Apps show the menu bar icon instead.";
+"Trusted apps stay quiet. Other apps show the menu bar icon." = "Trusted apps stay quiet. Other apps show the menu bar icon.";
+"Trusted apps stay quiet. Other apps show the Live Activity." = "Trusted apps stay quiet. Other apps show the Live Activity.";
+
+/* Trusted Apps Section */
+"Add App" = "Add App";
+"Remove App" = "Remove App";
+"Trusted Apps" = "Trusted Apps";
+"Trust new apps automatically" = "Trust new apps automatically";
+"Off: apps Disbar hasn't seen yet show %@." = "Off: apps Disbar hasn't seen yet show %@.";
+"Remove from List" = "Remove from List";
+"Turn an app on to trust it. Trusted apps never show an indicator." = "Turn an app on to trust it. Trusted apps never show an indicator.";
+"menu bar icon" = "menu bar icon";
+"Using Protection Override now · %@ showing" = "Using Protection Override now · %@ showing";
+"Using Protection Override now" = "Using Protection Override now";
+"Last used %@" = "Last used %@";
+
+/* Setup Assistant */
+"Welcome to Disbar" = "Welcome to Disbar";
+"macOS shows a Live Activity and a menu bar icon whenever an app uses System & App Protection Override. Disbar keeps them out of your way." = "macOS shows a Live Activity and a menu bar icon whenever an app uses System & App Protection Override. Disbar keeps them out of your way.";
+"Choose what you see" = "Choose what you see";
+"Nothing, the menu bar icon, or the Live Activity when an app takes control." = "Nothing, the menu bar icon, or the Live Activity when an app takes control.";
+"Trust the apps you use" = "Trust the apps you use";
+"Only apps you haven't trusted show an indicator. Your choice stays after restarts." = "Only apps you haven't trusted show an indicator. Your choice stays after restarts.";
+"Keep your Mac protected" = "Keep your Mac protected";
+"Nothing is disabled. Turn Disbar off and everything comes back." = "Nothing is disabled. Turn Disbar off and everything comes back.";
+
+"Allow Access" = "Allow Access";
+"Disbar hides the Live Activity and menu bar icon by changing two macOS settings files. Click Allow… next to each, then click Allow in the window that opens. Disbar picks the right file for you." = "Disbar hides the Live Activity and menu bar icon by changing two macOS settings files. Click Allow… next to each, then click Allow in the window that opens. Disbar picks the right file for you.";
+"Menu bar settings" = "Menu bar settings";
+"Control Center’s “Preferences” folder, which lists the menu bar icons. Disbar marks the icon as hidden there." = "Control Center’s “Preferences” folder, which lists the menu bar icons. Disbar marks the icon as hidden there.";
+"Live Activity settings" = "Live Activity settings";
+"com.apple.universalaccess.plist, macOS’s list of apps with a hidden Live Activity. Disbar adds apps to it." = "com.apple.universalaccess.plist, macOS’s list of apps with a hidden Live Activity. Disbar adds apps to it.";
+"Open Settings…" = "Open Settings…";
+"System & App Protection Override" = "System & App Protection Override";
+"Recommended. Lets Disbar confirm the menu bar icon is gone." = "Recommended. Lets Disbar confirm the menu bar icon is gone.";
+"Click **Open Settings…**" = "Click **Open Settings…**";
+"Click **+** below the list, choose **Disbar**, then click **Add**." = "Click **+** below the list, choose **Disbar**, then click **Add**.";
+"Click **OK** next to each item, then **Allow System & App Protection Override**." = "Click **OK** next to each item, then **Allow System & App Protection Override**.";
+"Enter your password if asked." = "Enter your password if asked.";
+"Disbar changes nothing else in these files or anywhere else, and nothing leaves your Mac. You can remove access in System Settings › Privacy & Security." = "Disbar changes nothing else in these files or anywhere else, and nothing leaves your Mac. You can remove access in System Settings › Privacy & Security.";
+"Click **Open Full Disk Access Settings…** below, then **Full Disk Access**." = "Click **Open Full Disk Access Settings…** below, then **Full Disk Access**.";
+"Click **+**, choose **Disbar**, then click **Add**." = "Click **+**, choose **Disbar**, then click **Add**.";
+"Click **Bypass System Protections**, then **OK** next to each item and **Turn On Full Disk Access**." = "Click **Bypass System Protections**, then **OK** next to each item and **Turn On Full Disk Access**.";
+"Enter your password and click **Modify Settings**." = "Enter your password and click **Modify Settings**.";
+"Open Full Disk Access Settings…" = "Open Full Disk Access Settings…";
+"Can’t select a file? Use Full Disk Access instead" = "Can’t select a file? Use Full Disk Access instead";
+"Waiting for access…" = "Waiting for access…";
+
+"Choose What You See" = "Choose What You See";
+"You can change this any time from the Disbar window." = "You can change this any time from the Disbar window.";
+"Keeps your choice in place after you restart." = "Keeps your choice in place after you restart.";
+"Apps you trust stay quiet." = "Apps you trust stay quiet.";
+"Nothing appears when an app uses Protection Override. Recommended." = "Nothing appears when an app uses Protection Override. Recommended.";
+"Apps show up in the Disbar window once they use Protection Override. Turn them on there to trust them." = "Apps show up in the Disbar window once they use Protection Override. Turn them on there to trust them.";
+"Live Activities stay hidden, and the menu bar icon appears for every app." = "Live Activities stay hidden, and the menu bar icon appears for every app.";
+"Disbar leaves the Live Activity as macOS shows it." = "Disbar leaves the Live Activity as macOS shows it.";
+
+"Step %d of 3" = "Step %d of 3";
+"Back" = "Back";
+"Continue" = "Continue";
+"Done" = "Done";
+
+/* Errors */
+"Could not restore menu bar settings. Check Disbar’s access to its settings files." = "Could not restore menu bar settings. Check Disbar’s access to its settings files.";
+"Allow access to the menu bar settings so Disbar can update them." = "Allow access to the menu bar settings so Disbar can update them.";
+"Could not read Control Center preferences. Check Disbar’s access to its settings files." = "Could not read Control Center preferences. Check Disbar’s access to its settings files.";
+"Could not parse trackedApplications." = "Could not parse trackedApplications.";
+"Could not read AXVisualSupportAgent preferences." = "Could not read AXVisualSupportAgent preferences.";
+"Unknown menu visibility value." = "Unknown menu visibility value.";
+"Could not write AXVisualSupportAgent preferences." = "Could not write AXVisualSupportAgent preferences.";
+"Could not update trackedApplications." = "Could not update trackedApplications.";

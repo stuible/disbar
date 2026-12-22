@@ -10,10 +10,10 @@ struct AddRemoveBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            AddRemoveBarButton(title: "Add App", systemImage: "plus", action: onAdd)
+            AddRemoveBarButton(title: L10n.tr("Add App"), systemImage: "plus", action: onAdd)
             Divider()
                 .frame(height: 14)
-            AddRemoveBarButton(title: "Remove App", systemImage: "minus", action: onRemove)
+            AddRemoveBarButton(title: L10n.tr("Remove App"), systemImage: "minus", action: onRemove)
                 .disabled(!canRemove)
             Spacer()
         }

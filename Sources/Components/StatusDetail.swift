@@ -6,10 +6,10 @@ struct StatusDetail: View {
     let symbol: String
     let color: Color
 
-    static func allowed(_ allowed: Bool, otherwise: String = "Off") -> StatusDetail {
+    static func allowed(_ allowed: Bool, otherwise: String? = nil) -> StatusDetail {
         allowed
-            ? StatusDetail(text: "Allowed", symbol: "checkmark.circle.fill", color: .green)
-            : StatusDetail(text: otherwise, symbol: "exclamationmark.triangle.fill", color: .orange)
+            ? StatusDetail(text: L10n.tr("Allowed"), symbol: "checkmark.circle.fill", color: .green)
+            : StatusDetail(text: otherwise ?? L10n.tr("Off"), symbol: "exclamationmark.triangle.fill", color: .orange)
     }
 
     var body: some View {

@@ -9,8 +9,8 @@ enum IndicatorAudience: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .allApps: "All Apps"
-        case .untrustedApps: "Untrusted Apps"
+        case .allApps: L10n.tr("All Apps")
+        case .untrustedApps: L10n.tr("Untrusted Apps")
         }
     }
 

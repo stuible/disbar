@@ -45,6 +45,7 @@ final class AppModel {
     @ObservationIgnored private var changeGeneration = 0
     private(set) var openAtLogin = LoginItemManager.isEnabled
     private(set) var loginNeedsApproval = LoginItemManager.needsApproval
+    private(set) var language = AppLanguage.saved
     private(set) var controlCenterAccess = FileAccess.controlCenterReadable()
     /// Starts as a guess (one grant usually comes with the other), replaced by the real check in refresh().
     private(set) var preferencesAccess = FileAccess.controlCenterReadable()
@@ -329,6 +330,14 @@ final class AppModel {
         MenuBarHidingManager.shared.hidesMenuBarIcon = !shows
     }
 
+    func setLanguage(_ newLanguage: AppLanguage) {
+        AppLanguage.saved = newLanguage
+        update(\.language, to: newLanguage)
+        if NSApp.activationPolicy() == .regular {
+            NSApp.mainMenu = AppDelegate.makeMainMenu()
+        }
+    }
+
     func setOpenAtLogin(_ enabled: Bool) {
         LoginItemManager.setEnabled(enabled)
         let status = LoginItemManager.status
@@ -362,8 +371,8 @@ final class AppModel {
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
         panel.allowedContentTypes = [.application]
         panel.allowsMultipleSelection = false
-        panel.prompt = "Add"
-        panel.message = "Choose an app to trust. Trusted apps never show an indicator."
+        panel.prompt = L10n.tr("Add")
+        panel.message = L10n.tr("Choose an app to trust. Trusted apps never show an indicator.")
         guard panel.runModal() == .OK, let url = panel.url,
               let bundleID = Bundle(url: url)?.bundleIdentifier else { return }
         TrustStore.setTrusted(true, bundleID)

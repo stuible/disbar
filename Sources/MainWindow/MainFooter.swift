@@ -8,8 +8,8 @@ struct MainFooter: View {
     var body: some View {
         HStack {
             Text(model.wantsAnyHiding
-                 ? "Closing this window keeps Disbar running in the background."
-                 : "Closing this window quits Disbar.")
+                 ? L10n.tr("Closing this window keeps Disbar running in the background.")
+                 : L10n.tr("Closing this window quits Disbar."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Spacer()

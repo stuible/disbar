@@ -7,7 +7,7 @@ struct FileAccessStatus: View {
     var body: some View {
         switch access {
         case .full: StatusDetail.allowed(true)
-        case .partial: StatusDetail.allowed(false, otherwise: "Incomplete")
+        case .partial: StatusDetail.allowed(false, otherwise: L10n.tr("Incomplete"))
         case .none: StatusDetail.allowed(false)
         }
     }

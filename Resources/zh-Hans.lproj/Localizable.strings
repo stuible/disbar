@@ -1,0 +1,186 @@
+/* 语言 */
+"System Default" = "跟随系统";
+"Language" = "语言";
+
+/* 主菜单 */
+"About Disbar" = "关于 Disbar";
+"Check for Updates…" = "检查更新…";
+"Settings…" = "设置…";
+"Permissions…" = "权限设置…";
+"Uninstall Disbar…" = "卸载 Disbar…";
+"Hide Disbar" = "隐藏 Disbar";
+"Quit Disbar" = "退出 Disbar";
+"Window" = "窗口";
+"Close" = "关闭";
+"Minimize" = "最小化";
+"Help" = "帮助";
+"Disbar Help" = "Disbar 帮助";
+"Release Notes" = "发行说明";
+"Report an Issue…" = "反馈问题…";
+
+/* 指示器与显示对象 */
+"None" = "不显示";
+"Menu Bar Icon" = "菜单栏图标";
+"Live Activity" = "实时活动";
+"nothing" = "任何提示";
+"the menu bar icon" = "菜单栏图标";
+"the Live Activity" = "实时活动";
+"All Apps" = "所有应用";
+"Untrusted Apps" = "未信任的应用";
+
+/* 状态标签 */
+"Allowed" = "已允许";
+"Off" = "未开启";
+"Incomplete" = "不完整";
+
+/* 移动至应用程序 */
+"Move Disbar to your Applications folder?" = "将 Disbar 移至“应用程序”文件夹？";
+"macOS only lets Disbar keep its permissions and start at login when it runs from Applications. Disbar will move itself and reopen." = "只有在“应用程序”文件夹中运行时，macOS 才允许 Disbar 保留权限并开机自启。Disbar 将自动移动并重新打开。";
+"Move to Applications" = "移至应用程序";
+"Quit" = "退出";
+"Couldn't move Disbar" = "无法移动 Disbar";
+"Please drag Disbar into your Applications folder in Finder, then open it from there.\n\n%@" = "请在“访达”中将 Disbar 拖入“应用程序”文件夹，然后从那里打开。\n\n%@";
+
+/* 文件访问授权 */
+"Allow" = "允许";
+"Allow…" = "允许…";
+"Allow Access to Menu Bar Settings" = "允许访问菜单栏设置";
+"Click Allow to choose this “Preferences” folder. Disbar changes only Control Center’s menu bar list." = "点击“允许”以选择此“Preferences”文件夹。Disbar 仅修改控制中心的菜单栏图标列表。";
+"Allow Access to Live Activity Settings" = "允许访问实时活动设置";
+"Select “com.apple.universalaccess.plist”, then click Allow." = "选中“com.apple.universalaccess.plist”，然后点击“允许”。";
+
+/* 卸载弹窗 */
+"Uninstall Disbar?" = "卸载 Disbar？";
+"Disbar will put the Protection Override menu bar icon and Live Activities back the way macOS had them, remove itself from Login Items, and move itself to the Trash.\n\nYou can also remove Disbar’s file access and System & App Protection Override in System Settings › Privacy & Security afterwards." = "Disbar 将把保护覆盖的菜单栏图标和实时活动恢复为 macOS 默认状态，从登录项中移除自身，并将应用移至废纸篓。\n\n卸载后，你也可以前往“系统设置 › 隐私与安全性”移除 Disbar 的文件访问权限与系统与App保护覆盖权限。";
+"Uninstall" = "卸载";
+"Cancel" = "取消";
+"Could not restore all settings" = "无法还原所有设置";
+"Check Disbar’s access to its settings files, then reopen Disbar and try uninstalling again. Your saved settings have been kept." = "请检查 Disbar 对设置文件的访问权限，然后重新打开 Disbar 再试一次。你之前保存的设置仍已保留。";
+"Settings were restored, but Disbar couldn’t be moved to the Trash" = "设置已还原，但无法将 Disbar 移至废纸篓";
+"Drag Disbar to the Trash in Finder to finish uninstalling.\n\n%@" = "请在“访达”中将 Disbar 拖入废纸篓以完成卸载。\n\n%@";
+
+/* 添加应用面板 */
+"Add" = "添加";
+"Choose an app to trust. Trusted apps never show an indicator." = "选择要信任的应用。受信任的应用永远不会显示指示器。";
+
+/* 通用分区 */
+"General" = "通用";
+"Open at login" = "登录时打开";
+"Allow Disbar in Login Items." = "请在“登录项”中允许 Disbar。";
+"Settings file access" = "设置文件访问权限";
+"Protection Override" = "系统与App保护覆盖";
+
+/* 指示器分区 */
+"Protection Override Indicator" = "保护覆盖指示器";
+"Show it for" = "显示对象";
+"Trusted apps, listed below, never show it." = "下方列出的受信任应用不会显示该指示器。";
+"Not supported on this version of macOS." = "当前 macOS 版本不支持此功能。";
+"Disbar can't hide the menu bar icon on macOS %d.%d yet." = "Disbar 暂不支持在 macOS %d.%d 上隐藏菜单栏图标。";
+"Allow access to Disbar's settings files to change this." = "请允许访问 Disbar 所需的设置文件以更改此选项。";
+"The menu bar icon is what macOS shows when a Live Activity is hidden." = "隐藏实时活动后，macOS 会在菜单栏中显示该小图标。";
+
+/* 主窗口底栏 */
+"Closing this window keeps Disbar running in the background." = "关闭此窗口后，Disbar 将继续在后台运行。";
+"Closing this window quits Disbar." = "关闭此窗口将退出 Disbar。";
+
+/* 主窗口状态栏 */
+"macOS %d.%d isn't supported yet" = "暂不支持 macOS %d.%d";
+"Disbar can't hide the menu bar icon here. An update is on the way." = "Disbar 暂时无法在此版本隐藏菜单栏图标，后续更新将提供支持。";
+"Allow Access…" = "允许访问…";
+"Disbar needs attention" = "Disbar 需要处理";
+"Disbar lost access to its settings files, so the icon may come back." = "Disbar 已失去对设置文件的访问权限，菜单栏图标可能会重新出现。";
+"The Live Activity can't be hidden" = "无法隐藏实时活动";
+"Allow access to the Live Activity settings so Disbar can save this." = "请允许访问实时活动设置文件，以便 Disbar 保存此更改。";
+"The menu bar icon can't be hidden" = "无法隐藏菜单栏图标";
+"Allow access to the menu bar settings so Disbar can change it." = "请允许访问菜单栏设置文件夹，以便 Disbar 修改图标状态。";
+"Disbar needs access" = "Disbar 需要访问权限";
+"Allow access to both settings files to change what you see." = "请允许访问这两个设置文件以更改显示方式。";
+"Try Again" = "重试";
+"Disbar enabled" = "Disbar 已启用";
+"Disbar disabled" = "Disbar 已停用";
+"Applying your change…" = "正在应用更改…";
+"Hiding the menu bar icon… macOS is showing it right now." = "正在隐藏菜单栏图标… macOS 当前正在显示该图标。";
+"Hiding the menu bar icon in the background…" = "正在后台隐藏菜单栏图标…";
+"Disbar tried removing the menu bar icon, but macOS never reported it gone. Allow Protection Override so Disbar can check the menu bar directly." = "Disbar 已尝试移除菜单栏图标，但未能确认是否消失。请允许“系统与App保护覆盖”权限，以便 Disbar 直接检查菜单栏。";
+"Allow Protection Override…" = "允许系统与App保护覆盖…";
+"The menu bar icon is still showing. Disbar couldn't remove it and will keep trying every few minutes." = "菜单栏图标仍在显示。Disbar 暂时未能移除它，将每隔几分钟自动重试。";
+"Open at login needs approval" = "“登录时打开”需要批准";
+"Allow Disbar in Login Items so it keeps working after a restart." = "请在“登录项”中允许 Disbar，以便在重启后继续生效。";
+"Open Login Items…" = "打开登录项…";
+"macOS shows the Live Activity for every app." = "macOS 将为所有应用显示实时活动。";
+"Disbar hides the menu bar icon automatically, but can't confirm it's gone without Protection Override." = "Disbar 会自动隐藏菜单栏图标，但未授予“系统与App保护覆盖”权限时无法直接确认图标是否已消失。";
+"%@ isn't trusted, so %@ is showing." = "“%@”未被信任，当前正在显示%@。";
+"%@ and %d more aren't trusted, so %@ is showing." = "“%@”及其他 %d 个应用未被信任，当前正在显示%@。";
+"Live Activities and the menu bar icon are hidden." = "实时活动和菜单栏图标均已隐藏。";
+"Live Activities are hidden. Apps show the menu bar icon instead." = "实时活动已隐藏，应用将改用菜单栏图标提示。";
+"Trusted apps stay quiet. Other apps show the menu bar icon." = "受信任的应用保持静默，其他应用显示菜单栏图标。";
+"Trusted apps stay quiet. Other apps show the Live Activity." = "受信任的应用保持静默，其他应用显示实时活动。";
+
+/* 受信任的应用列表 */
+"Add App" = "添加应用";
+"Remove App" = "移除应用";
+"Trusted Apps" = "受信任的应用";
+"Trust new apps automatically" = "自动信任新应用";
+"Off: apps Disbar hasn't seen yet show %@." = "关闭时，Disbar 尚未记录的新应用将显示%@。";
+"Remove from List" = "从列表中移除";
+"Turn an app on to trust it. Trusted apps never show an indicator." = "开启开关即表示信任该应用。受信任的应用永远不会显示指示器。";
+"menu bar icon" = "菜单栏图标";
+"Using Protection Override now · %@ showing" = "正在使用保护覆盖 · 正在显示%@";
+"Using Protection Override now" = "正在使用保护覆盖";
+"Last used %@" = "上次使用：%@";
+
+/* 首次设置引导 */
+"Welcome to Disbar" = "欢迎使用 Disbar";
+"macOS shows a Live Activity and a menu bar icon whenever an app uses System & App Protection Override. Disbar keeps them out of your way." = "每当有应用使用“系统与App保护覆盖”权限时，macOS 都会显示实时活动和菜单栏图标。Disbar 可以帮你把它们藏起来。";
+"Choose what you see" = "自由选择显示方式";
+"Nothing, the menu bar icon, or the Live Activity when an app takes control." = "当应用接管控制时，可选择完全不显示、仅显示菜单栏图标，或保留实时活动。";
+"Trust the apps you use" = "信任常用应用";
+"Only apps you haven't trusted show an indicator. Your choice stays after restarts." = "仅对未信任的应用显示提示，且重启后依然保持你的设置。";
+"Keep your Mac protected" = "系统保护不受影响";
+"Nothing is disabled. Turn Disbar off and everything comes back." = "不会关闭任何系统安全机制；关闭 Disbar 后一切恢复原状。";
+
+"Allow Access" = "允许访问";
+"Disbar hides the Live Activity and menu bar icon by changing two macOS settings files. Click Allow… next to each, then click Allow in the window that opens. Disbar picks the right file for you." = "Disbar 通过修改两个 macOS 设置文件来隐藏实时活动和菜单栏图标。请依次点击右侧的“允许…”，然后在弹出的窗口中点击“允许”，Disbar 会自动为你定位到正确的文件。";
+"Menu bar settings" = "菜单栏设置";
+"Control Center’s “Preferences” folder, which lists the menu bar icons. Disbar marks the icon as hidden there." = "控制中心的“Preferences”文件夹，用于管理菜单栏图标列表。Disbar 会在此将图标标记为隐藏。";
+"Live Activity settings" = "实时活动设置";
+"com.apple.universalaccess.plist, macOS’s list of apps with a hidden Live Activity. Disbar adds apps to it." = "com.apple.universalaccess.plist，保存着已隐藏实时活动的应用列表。Disbar 会将应用添加到其中。";
+"Open Settings…" = "打开设置…";
+"System & App Protection Override" = "系统与App保护覆盖";
+"Recommended. Lets Disbar confirm the menu bar icon is gone." = "推荐开启。让 Disbar 能够确认菜单栏图标已彻底消失。";
+"Click **Open Settings…**" = "点击**打开设置…**";
+"Click **+** below the list, choose **Disbar**, then click **Add**." = "点击列表下方的 **+**，选择 **Disbar**，然后点击**添加**。";
+"Click **OK** next to each item, then **Allow System & App Protection Override**." = "依次点击每项旁边的**好**，然后点击**允许系统与App保护覆盖**。";
+"Enter your password if asked." = "如有提示，请输入密码。";
+"Disbar changes nothing else in these files or anywhere else, and nothing leaves your Mac. You can remove access in System Settings › Privacy & Security." = "Disbar 不会修改这些文件中的其他任何内容，也不会上传任何数据。你随时可以在“系统设置 › 隐私与安全性”中撤销访问权限。";
+"Click **Open Full Disk Access Settings…** below, then **Full Disk Access**." = "点击下方的**打开完全磁盘访问权限设置…**，然后点击**完全磁盘访问权限**。";
+"Click **+**, choose **Disbar**, then click **Add**." = "点击 **+**，选择 **Disbar**，然后点击**添加**。";
+"Click **Bypass System Protections**, then **OK** next to each item and **Turn On Full Disk Access**." = "点击**绕过系统保护**，依次点击每项旁边的**好**，再点击**打开完全磁盘访问权限**。";
+"Enter your password and click **Modify Settings**." = "输入密码并点击**修改设置**。";
+"Open Full Disk Access Settings…" = "打开完全磁盘访问权限设置…";
+"Can’t select a file? Use Full Disk Access instead" = "无法选择文件？改用“完全磁盘访问权限”";
+"Waiting for access…" = "正在等待授权…";
+
+"Choose What You See" = "选择显示方式";
+"You can change this any time from the Disbar window." = "你可以随时在 Disbar 窗口中更改此设置。";
+"Keeps your choice in place after you restart." = "确保重启后继续保持你的设置生效。";
+"Apps you trust stay quiet." = "你信任的应用将保持静默。";
+"Nothing appears when an app uses Protection Override. Recommended." = "应用使用保护覆盖时不显示任何提示。推荐选项。";
+"Apps show up in the Disbar window once they use Protection Override. Turn them on there to trust them." = "应用使用保护覆盖后会出现在 Disbar 窗口中，你可以在那里开启开关以信任它们。";
+"Live Activities stay hidden, and the menu bar icon appears for every app." = "实时活动保持隐藏，所有应用统一显示菜单栏小图标。";
+"Disbar leaves the Live Activity as macOS shows it." = "Disbar 将保留 macOS 默认的实时活动显示。";
+
+"Step %d of 3" = "第 %d 步，共 3 步";
+"Back" = "返回";
+"Continue" = "继续";
+"Done" = "完成";
+
+/* 错误信息 */
+"Could not restore menu bar settings. Check Disbar’s access to its settings files." = "无法还原菜单栏设置，请检查 Disbar 的设置文件访问权限。";
+"Allow access to the menu bar settings so Disbar can update them." = "请允许访问菜单栏设置，以便 Disbar 更新图标状态。";
+"Could not read Control Center preferences. Check Disbar’s access to its settings files." = "无法读取控制中心偏好设置，请检查 Disbar 的设置文件访问权限。";
+"Could not parse trackedApplications." = "无法解析 trackedApplications。";
+"Could not read AXVisualSupportAgent preferences." = "无法读取 AXVisualSupportAgent 偏好设置。";
+"Unknown menu visibility value." = "未知的菜单可见性配置值。";
+"Could not write AXVisualSupportAgent preferences." = "无法写入 AXVisualSupportAgent 偏好设置。";
+"Could not update trackedApplications." = "无法更新 trackedApplications。";

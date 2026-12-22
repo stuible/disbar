@@ -206,7 +206,7 @@ final class ControlCenterMenuBarHider {
     /// if the icon doesn't come back by itself. Keeps Live Activity watchers running if they're active.
     func disableAndRestore(then completion: @escaping @MainActor () -> Void = {}) {
         restorePreferences(restartMenuBar: false, stopAllWatchers: false) { [weak self] ok in
-            if !ok { self?.statusError = "Could not restore menu bar settings. Check Disbar’s access to its settings files." }
+            if !ok { self?.statusError = L10n.tr("Could not restore menu bar settings. Check Disbar’s access to its settings files.") }
             completion()
         }
     }
@@ -370,7 +370,7 @@ final class ControlCenterMenuBarHider {
 
         guard hasFullDiskAccess else {
             isApplied = false
-            statusError = "Allow access to the menu bar settings so Disbar can update them."
+            statusError = L10n.tr("Allow access to the menu bar settings so Disbar can update them.")
             return
         }
         guard !isApplying, forceRestart || !isFlipping else { return }

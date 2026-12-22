@@ -17,6 +17,8 @@ struct RootView: View {
                 MainView(model: model)
             }
         }
+        .id(model.language)
+        .environment(\.locale, model.language.locale)
         .onReceive(NotificationCenter.default.publisher(for: .disbarShowSettings)) { _ in
             // Leave setup only once Disbar has access to at least one folder.
             if MenuBarHidingManager.shared.hasCompletedOnboarding || model.hasAnyAccess {

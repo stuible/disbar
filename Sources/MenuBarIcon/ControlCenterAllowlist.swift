@@ -26,27 +26,27 @@ nonisolated enum ControlCenterAllowlist {
         do {
             entries = try readTrackedArray(domainPath: domainPath)
         } catch MenuReadError.unavailable {
-            return .failed("Could not read Control Center preferences. Check Disbar’s access to its settings files.")
+            return .failed(L10n.tr("Could not read Control Center preferences. Check Disbar’s access to its settings files."))
         } catch {
-            return .unsupported("Could not parse trackedApplications.")
+            return .unsupported(L10n.tr("Could not parse trackedApplications."))
         }
 
         var didChange = false
         for scope in VisibilityScope.allCases {
             let host = scope.host
             guard CFPreferencesSynchronize(targetBundleID as CFString, kCFPreferencesCurrentUser, host) else {
-                return .failed("Could not read AXVisualSupportAgent preferences.")
+                return .failed(L10n.tr("Could not read AXVisualSupportAgent preferences."))
             }
             let raw = CFPreferencesCopyValue(statusItemKey as CFString, targetBundleID as CFString,
                                              kCFPreferencesCurrentUser, host)
-            guard raw == nil || raw is Bool else { return .unsupported("Unknown menu visibility value.") }
+            guard raw == nil || raw is Bool else { return .unsupported(L10n.tr("Unknown menu visibility value.")) }
             if raw as? Bool == false { continue }
             let defaults = UserDefaults.standard
             if defaults.object(forKey: scope.backup) == nil {
                 defaults.set(raw == nil ? "missing" : "1", forKey: scope.backup)
             }
             guard writePreference(false, key: statusItemKey, domain: targetBundleID, host: host) else {
-                return .failed("Could not write AXVisualSupportAgent preferences.")
+                return .failed(L10n.tr("Could not write AXVisualSupportAgent preferences."))
             }
             didChange = true
         }
@@ -56,7 +56,7 @@ nonisolated enum ControlCenterAllowlist {
             return didChange ? .applied : .alreadyApplied
         }
         guard updateTrackedEntry(entries, domain: domainPath, target: targetBundleID, allowed: false) else {
-            return .failed("Could not update trackedApplications.")
+            return .failed(L10n.tr("Could not update trackedApplications."))
         }
         return .applied
     }

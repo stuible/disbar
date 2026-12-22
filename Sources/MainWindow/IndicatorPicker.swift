@@ -22,6 +22,6 @@ struct IndicatorPicker: View {
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Protection Override Indicator")
+        .accessibilityLabel(L10n.tr("Protection Override Indicator"))
     }
 }

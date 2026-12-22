@@ -38,6 +38,9 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR" "$FRAMEWORKS_DIR"
 ditto "$SPARKLE_DIR/Sparkle.framework" "$FRAMEWORKS_DIR/Sparkle.framework"
 
 cp "$ROOT_DIR/Info.plist" "$CONTENTS/Info.plist"
+if [[ -d "$ROOT_DIR/Resources" ]]; then
+    cp -R "$ROOT_DIR/Resources/"*.lproj "$RESOURCES_DIR/"
+fi
 if [[ -d "$ROOT_DIR/Assets/AppIcon.icon" ]] && xcrun --find actool >/dev/null 2>&1; then
     xcrun actool "$ROOT_DIR/Assets/AppIcon.icon" \
         --compile "$RESOURCES_DIR" \

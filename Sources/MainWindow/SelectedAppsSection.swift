@@ -15,8 +15,8 @@ struct SelectedAppsSection: View {
         let clients = model.listedClients
         Section {
             Toggle(isOn: $model.hideNewApps) {
-                FormRowLabel(title: "Trust new apps automatically",
-                             subtitle: "Off: apps Disbar hasn't seen yet show \(model.indicator.noun).")
+                FormRowLabel(title: L10n.tr("Trust new apps automatically"),
+                             subtitle: L10n.tr("Off: apps Disbar hasn't seen yet show %@.", model.indicator.noun))
             }
             .withAddRemoveBar(clients.isEmpty ? addRemoveBar : nil)
 
@@ -34,11 +34,11 @@ struct SelectedAppsSection: View {
                 .contentShape(.rect)
                 .onTapGesture { selection = client.id }
                 .contextMenu {
-                    if canRemove { Button("Remove from List") { remove(client) } }
+                    if canRemove { Button(L10n.tr("Remove from List")) { remove(client) } }
                 }
                 .accessibilityAddTraits(selection == client.id ? .isSelected : [])
                 .accessibilityActions {
-                    if canRemove { Button("Remove from List") { remove(client) } }
+                    if canRemove { Button(L10n.tr("Remove from List")) { remove(client) } }
                 }
                 // Grouped Forms ignore listRowBackground on macOS, so the highlight reaches past the
                 // row's 10 pt padding itself. It's the unemphasized selection color, so text stays as is.
@@ -51,9 +51,9 @@ struct SelectedAppsSection: View {
                 .withAddRemoveBar(client.id == clients.last?.id ? addRemoveBar : nil)
             }
         } header: {
-            Text("Trusted Apps")
+            Text(L10n.tr("Trusted Apps"))
         } footer: {
-            Text("Turn an app on to trust it. Trusted apps never show an indicator.")
+            Text(L10n.tr("Turn an app on to trust it. Trusted apps never show an indicator."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -85,10 +85,10 @@ struct SelectedAppsSection: View {
 
     private func subtitle(for client: DetectedClient) -> String? {
         if model.untrustedInControl.contains(where: { $0.id == client.id }) {
-            let shown = model.indicator == .liveActivity ? "Live Activity" : "menu bar icon"
-            return "Using Protection Override now · \(shown) showing"
+            let shown = model.indicator == .liveActivity ? L10n.tr("Live Activity") : L10n.tr("menu bar icon")
+            return L10n.tr("Using Protection Override now · %@ showing", shown)
         }
-        return Self.lastUsedText(client.lastUsed)
+        return Self.lastUsedText(client.lastUsed, locale: model.language.locale)
     }
 
     private static let lastUsedFormatter: RelativeDateTimeFormatter = {
@@ -97,9 +97,10 @@ struct SelectedAppsSection: View {
         return formatter
     }()
 
-    private static func lastUsedText(_ date: Date?) -> String? {
+    private static func lastUsedText(_ date: Date?, locale: Locale) -> String? {
         guard let date else { return nil }
-        if Date().timeIntervalSince(date) < 90 { return "Using Protection Override now" }
-        return "Last used \(lastUsedFormatter.localizedString(for: date, relativeTo: Date()))"
+        if Date().timeIntervalSince(date) < 90 { return L10n.tr("Using Protection Override now") }
+        lastUsedFormatter.locale = locale
+        return L10n.tr("Last used %@", lastUsedFormatter.localizedString(for: date, relativeTo: Date()))
     }
 }

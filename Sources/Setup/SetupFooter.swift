@@ -5,7 +5,7 @@ struct SetupFooter: View {
     /// nil hides "Step N of 3", as when the Permissions… menu item shows one step on its own.
     let step: SetupView.Step?
     var waiting: String?
-    var primary = "Continue"
+    var primary = L10n.tr("Continue")
     var primaryEnabled = true
     var onBack: (() -> Void)?
     let onPrimary: () -> Void
@@ -19,13 +19,13 @@ struct SetupFooter: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else if let step {
-                Text("Step \(step.rawValue) of 3")
+                Text(L10n.tr("Step %d of 3", step.rawValue))
                     .font(.subheadline)
                     .foregroundStyle(.tertiary)
             }
             Spacer()
             if let onBack {
-                Button("Back", action: onBack)
+                Button(L10n.tr("Back"), action: onBack)
             }
             Button(primary, action: onPrimary)
                 .buttonStyle(.borderedProminent)

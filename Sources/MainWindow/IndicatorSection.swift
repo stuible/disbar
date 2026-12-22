@@ -17,12 +17,12 @@ struct IndicatorSection: View {
                 })) {
                     ForEach(IndicatorAudience.allCases) { Text($0.title).tag($0) }
                 } label: {
-                    FormRowLabel(title: "Show it for", subtitle: audienceSubtitle)
+                    FormRowLabel(title: L10n.tr("Show it for"), subtitle: audienceSubtitle)
                 }
                 .pickerStyle(.menu)
             }
         } header: {
-            Text("Protection Override Indicator")
+            Text(L10n.tr("Protection Override Indicator"))
         } footer: {
             Text(indicatorFooter)
                 .font(.subheadline)
@@ -35,16 +35,16 @@ struct IndicatorSection: View {
 
     private var audienceSubtitle: String? {
         guard model.audience == .untrustedApps else { return nil }
-        return "Trusted apps, listed below, never show it."
+        return L10n.tr("Trusted apps, listed below, never show it.")
     }
 
     private var indicatorFooter: String {
-        if !ProtectionOverrideManager.isPrivateAPIAvailable { return "Not supported on this version of macOS." }
+        if !ProtectionOverrideManager.isPrivateAPIAvailable { return L10n.tr("Not supported on this version of macOS.") }
         if model.isUnsupported {
             let version = ProcessInfo.processInfo.operatingSystemVersion
-            return "Disbar can't hide the menu bar icon on macOS \(version.majorVersion).\(version.minorVersion) yet."
+            return L10n.tr("Disbar can't hide the menu bar icon on macOS %d.%d yet.", version.majorVersion, version.minorVersion)
         }
-        if !model.preferencesAccess || !model.controlCenterAccess { return "Allow access to Disbar's settings files to change this." }
-        return "The menu bar icon is what macOS shows when a Live Activity is hidden."
+        if !model.preferencesAccess || !model.controlCenterAccess { return L10n.tr("Allow access to Disbar's settings files to change this.") }
+        return L10n.tr("The menu bar icon is what macOS shows when a Live Activity is hidden.")
     }
 }

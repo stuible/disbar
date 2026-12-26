@@ -9,6 +9,12 @@
             "value" : "%1$@ and %2$lld more aren't trusted, so the Live Activity is showing."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ y %2$lld más no son de confianza, así que se muestra la actividad en directo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -72,6 +78,12 @@
             "value" : "%1$@ and %2$lld more aren't trusted, so the menu bar icon is showing."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ y %2$lld más no son de confianza, así que se muestra el icono de la barra de menús."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -130,6 +142,12 @@
     "%@ isn't trusted, so the Live Activity is showing." : {
       "comment" : "%@ is an app's name.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no es de confianza, así que se muestra la actividad en directo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -153,6 +171,12 @@
     "%@ isn't trusted, so the menu bar icon is showing." : {
       "comment" : "%@ is an app's name.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no es de confianza, así que se muestra el icono de la barra de menús."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -176,6 +200,12 @@
     "Add" : {
       "comment" : "Button in the file dialog for choosing an app to trust.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -199,6 +229,12 @@
     "Add App" : {
       "comment" : "Read by VoiceOver for the + button below Trusted Apps.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir app"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -221,6 +257,12 @@
     },
     "All Apps" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las apps"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -244,6 +286,12 @@
     "Allow" : {
       "comment" : "Button in the file dialog that gives Disbar access to a settings file.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -266,6 +314,12 @@
     },
     "Allow Access" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir acceso"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -288,6 +342,12 @@
     },
     "Allow access to both settings files to change what you see." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite el acceso a los dos archivos de ajustes para cambiar lo que ves."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -310,6 +370,12 @@
     },
     "Allow access to Disbar's settings files to change this." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite el acceso a los archivos de ajustes de Disbar para cambiar esto."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -332,6 +398,12 @@
     },
     "Allow Access to Live Activity Settings" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir acceso a los ajustes de la actividad en directo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -354,6 +426,12 @@
     },
     "Allow Access to Menu Bar Settings" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir acceso a los ajustes de la barra de menús"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -376,6 +454,12 @@
     },
     "Allow access to the Live Activity settings so Disbar can save this." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite el acceso a los ajustes de la actividad en directo para que Disbar pueda guardar esto."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -398,6 +482,12 @@
     },
     "Allow access to the menu bar settings so Disbar can change it." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite el acceso a los ajustes de la barra de menús para que Disbar pueda cambiarlo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -420,6 +510,12 @@
     },
     "Allow access to the menu bar settings so Disbar can update them." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite el acceso a los ajustes de la barra de menús para que Disbar pueda actualizarlos."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -442,6 +538,12 @@
     },
     "Allow Access…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir acceso…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -464,6 +566,12 @@
     },
     "Allow Disbar in Login Items so it keeps working after a restart." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite Disbar en Ítems de inicio para que siga funcionando tras reiniciar."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -486,6 +594,12 @@
     },
     "Allow Disbar in Login Items." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite Disbar en Ítems de inicio."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -508,6 +622,12 @@
     },
     "Allow Protection Override…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir anulación de protecciones…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -531,6 +651,12 @@
     "Allow…" : {
       "comment" : "Button that opens the file dialog for one settings file.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -554,6 +680,12 @@
     "Allowed" : {
       "comment" : "Status: Disbar has this permission.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitido"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -576,6 +708,12 @@
     },
     "Applying your change…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicando el cambio…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -598,6 +736,12 @@
     },
     "Apps show up in the Disbar window once they use Protection Override. Turn them on there to trust them." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps aparecen en la ventana de Disbar cuando usan la anulación de protecciones. Actívalas ahí para confiar en ellas."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -620,6 +764,12 @@
     },
     "Apps you trust stay quiet." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps de confianza no muestran nada."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -642,6 +792,12 @@
     },
     "Back" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -664,6 +820,12 @@
     },
     "Can’t select a file? Use Full Disk Access instead" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿No puedes seleccionar un archivo? Usa Acceso total al disco"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -686,6 +848,12 @@
     },
     "Cancel" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -708,6 +876,12 @@
     },
     "Check Disbar’s access to its settings files, then reopen Disbar and try uninstalling again. Your saved settings have been kept." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba el acceso de Disbar a sus archivos de ajustes, vuelve a abrir Disbar e intenta desinstalarlo de nuevo. Se han conservado tus ajustes guardados."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -730,6 +904,12 @@
     },
     "Check for Updates…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar actualizaciones…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -752,6 +932,12 @@
     },
     "Choose an app to trust. Trusted apps never show an indicator." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una app en la que confiar. Las apps de confianza nunca muestran un indicador."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -774,6 +960,12 @@
     },
     "Choose what you see" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige qué ver"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -796,6 +988,12 @@
     },
     "Choose What You See" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige qué ver"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -819,6 +1017,12 @@
     "Click **+** below the list, choose **Disbar**, then click **Add**." : {
       "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en **+** debajo de la lista, elige **Disbar** y haz clic en **Abrir**."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -842,6 +1046,12 @@
     "Click **+**, choose **Disbar**, then click **Add**." : {
       "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en **+**, elige **Disbar** y haz clic en **Abrir**."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -865,6 +1075,12 @@
     "Click **Bypass System Protections**, then **OK** next to each item and **Turn On Full Disk Access**." : {
       "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en **Anular protecciones del sistema**, luego en **Aceptar** junto a cada elemento y en **Activar Acceso total al disco**."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -888,6 +1104,12 @@
     "Click **OK** next to each item, then **Allow System & App Protection Override**." : {
       "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en **Aceptar** junto a cada elemento y luego en **Anular protecciones del sistema**."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -911,6 +1133,12 @@
     "Click **Open Full Disk Access Settings…** below, then **Full Disk Access**." : {
       "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic abajo en **Abrir ajustes de Acceso total al disco…** y luego en **Acceso total al disco**."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -934,6 +1162,12 @@
     "Click **Open Settings…**" : {
       "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en **Abrir Ajustes…**"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -956,6 +1190,12 @@
     },
     "Click Allow to choose this “Preferences” folder. Disbar changes only Control Center’s menu bar list." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en Permitir para elegir esta carpeta “Preferences”. Disbar solo cambia la lista de la barra de menús del Centro de control."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -978,6 +1218,12 @@
     },
     "Closing this window keeps Disbar running in the background." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al cerrar esta ventana, Disbar sigue funcionando en segundo plano."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1000,6 +1246,12 @@
     },
     "Closing this window quits Disbar." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al cerrar esta ventana se cierra Disbar."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1022,6 +1274,12 @@
     },
     "com.apple.universalaccess.plist, macOS’s list of apps with a hidden Live Activity. Disbar adds apps to it." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "com.apple.universalaccess.plist, la lista de macOS de apps con la actividad en directo oculta. Disbar añade apps a ella."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1044,6 +1302,12 @@
     },
     "Continue" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1066,6 +1330,12 @@
     },
     "Control Center’s “Preferences” folder, which lists the menu bar icons. Disbar marks the icon as hidden there." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carpeta “Preferences” del Centro de control, donde está la lista de iconos de la barra de menús. Disbar marca ahí el icono como oculto."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1089,6 +1359,12 @@
     "Could not parse trackedApplications." : {
       "comment" : "“trackedApplications” is a macOS name. Don't translate it.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido interpretar trackedApplications."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1112,6 +1388,12 @@
     "Could not read AXVisualSupportAgent preferences." : {
       "comment" : "“AXVisualSupportAgent” is a macOS name. Don't translate it.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido leer las preferencias de AXVisualSupportAgent."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1134,6 +1416,12 @@
     },
     "Could not read Control Center preferences. Check Disbar’s access to its settings files." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido leer las preferencias del Centro de control. Comprueba el acceso de Disbar a sus archivos de ajustes."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1156,6 +1444,12 @@
     },
     "Could not restore all settings" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido restaurar todos los ajustes"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1178,6 +1472,12 @@
     },
     "Could not restore menu bar settings. Check Disbar’s access to its settings files." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido restaurar los ajustes de la barra de menús. Comprueba el acceso de Disbar a sus archivos de ajustes."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1201,6 +1501,12 @@
     "Could not update trackedApplications." : {
       "comment" : "“trackedApplications” is a macOS name. Don't translate it.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido actualizar trackedApplications."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1224,6 +1530,12 @@
     "Could not write AXVisualSupportAgent preferences." : {
       "comment" : "“AXVisualSupportAgent” is a macOS name. Don't translate it.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido escribir las preferencias de AXVisualSupportAgent."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1246,6 +1558,12 @@
     },
     "Couldn't move Disbar" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido mover Disbar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1272,6 +1590,12 @@
     },
     "Disbar can’t confirm whether the menu bar icon is hidden." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar no puede confirmar si el icono de la barra de menús está oculto."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1294,6 +1618,12 @@
     },
     "Disbar can't hide the menu bar icon here. An update is on the way." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar no puede ocultar aquí el icono de la barra de menús. Hay una actualización en camino."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1322,6 +1652,12 @@
             "value" : "Disbar can't hide the menu bar icon on macOS %1$lld.%2$lld yet."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar aún no puede ocultar el icono de la barra de menús en macOS %lld.%lld."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1345,6 +1681,12 @@
     },
     "Disbar changes nothing else in these files or anywhere else, and nothing leaves your Mac. You can remove access in System Settings › Privacy & Security." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar no cambia nada más en estos archivos ni en ningún otro sitio, y nada sale de tu Mac. Puedes retirar el acceso en Ajustes del Sistema › Privacidad y seguridad."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1367,6 +1709,12 @@
     },
     "Disbar disabled" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar desactivado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1389,6 +1737,12 @@
     },
     "Disbar doesn't support this version of macOS. Updating macOS or Disbar may fix this." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar no es compatible con esta versión de macOS. Actualizar macOS o Disbar puede solucionarlo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1411,6 +1765,12 @@
     },
     "Disbar enabled" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar activado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1433,6 +1793,12 @@
     },
     "Disbar Help" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuda de Disbar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1455,6 +1821,12 @@
     },
     "Disbar hides the Live Activity and menu bar icon by changing two macOS settings files. Click Allow… next to each, then click Allow in the window that opens. Disbar picks the right file for you." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar oculta la actividad en directo y el icono de la barra de menús modificando dos archivos de ajustes de macOS. Haz clic en Permitir… junto a cada uno y luego en Permitir en la ventana que se abre. Disbar elige el archivo correcto por ti."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1477,6 +1849,12 @@
     },
     "Disbar hides the menu bar icon automatically, but can't confirm it's gone without Protection Override." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar oculta el icono de la barra de menús automáticamente, pero sin la anulación de protecciones no puede confirmar que haya desaparecido."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1499,6 +1877,12 @@
     },
     "Disbar leaves the Live Activity as macOS shows it." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar deja la actividad en directo tal como la muestra macOS."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1521,6 +1905,12 @@
     },
     "Disbar lost access to its settings files, so the icon may come back." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar ha perdido el acceso a sus archivos de ajustes, así que el icono podría volver."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1543,6 +1933,12 @@
     },
     "Disbar needs access" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar necesita acceso"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1565,6 +1961,12 @@
     },
     "Disbar needs attention" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar necesita tu atención"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1587,6 +1989,12 @@
     },
     "Disbar tried removing the menu bar icon, but macOS never reported it gone. Allow Protection Override so Disbar can check the menu bar directly." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar ha intentado quitar el icono de la barra de menús, pero macOS no ha confirmado que haya desaparecido. Permite la anulación de protecciones para que Disbar pueda comprobar la barra de menús directamente."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1609,6 +2017,12 @@
     },
     "Disbar will put the Protection Override menu bar icon and Live Activities back the way macOS had them, remove itself from Login Items, and move itself to the Trash.\n\nYou can also remove Disbar’s file access and System & App Protection Override in System Settings › Privacy & Security afterwards." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar devolverá el icono de anulación de protecciones de la barra de menús y las actividades en directo al estado en que los tenía macOS, se quitará de Ítems de inicio y se moverá a la Papelera.\n\nDespués también puedes retirar a Disbar el acceso a archivos y la Anulación de las protecciones del sistema y las apps en Ajustes del Sistema › Privacidad y seguridad."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1631,6 +2045,12 @@
     },
     "Done" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1654,6 +2074,12 @@
     "Drag Disbar to the Trash in Finder to finish uninstalling.\n\n%@" : {
       "comment" : "%@ is an error message from macOS.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra Disbar a la Papelera en el Finder para terminar de desinstalarlo.\n\n%@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1676,6 +2102,12 @@
     },
     "Enter your password and click **Modify Settings**." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce tu contraseña y haz clic en **Modificar ajustes**."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1698,6 +2130,12 @@
     },
     "Enter your password if asked." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce tu contraseña si te la pide."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1720,6 +2158,12 @@
     },
     "General" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1742,6 +2186,12 @@
     },
     "Hiding the menu bar icon in the background…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultando el icono de la barra de menús en segundo plano…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1764,6 +2214,12 @@
     },
     "Hiding the menu bar icon… macOS is showing it right now." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultando el icono de la barra de menús… macOS lo está mostrando ahora mismo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1787,6 +2243,12 @@
     "Incomplete" : {
       "comment" : "Status: Disbar has access to only one of its two settings files.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incompleto"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1809,6 +2271,12 @@
     },
     "Keep your Mac protected" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén tu Mac protegido"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1831,6 +2299,12 @@
     },
     "Keeps your choice in place after you restart." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantiene tu elección después de reiniciar."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1854,6 +2328,12 @@
     "Last used %@" : {
       "comment" : "%@ is a relative time that macOS has already translated, such as “2 hours ago”.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usada por última vez %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1876,6 +2356,12 @@
     },
     "Live Activities and the menu bar icon are hidden." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las actividades en directo y el icono de la barra de menús están ocultos."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1898,6 +2384,12 @@
     },
     "Live Activities are hidden. Apps show the menu bar icon instead." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las actividades en directo están ocultas. Las apps muestran en su lugar el icono de la barra de menús."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1920,6 +2412,12 @@
     },
     "Live Activities stay hidden, and the menu bar icon appears for every app." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las actividades en directo se ocultan y el icono de la barra de menús aparece para todas las apps."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1943,6 +2441,12 @@
     "Live Activity" : {
       "comment" : "Choice in the indicator picker. Use Apple's name for Live Activities in this language.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actividad en directo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1965,6 +2469,12 @@
     },
     "Live Activity settings" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de la actividad en directo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1993,6 +2503,12 @@
             "value" : "macOS %1$lld.%2$lld isn't supported yet"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS %lld.%lld aún no es compatible"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2016,6 +2532,12 @@
     },
     "macOS only lets Disbar keep its permissions and start at login when it runs from Applications. Disbar will move itself and reopen." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS solo permite a Disbar conservar sus permisos y abrirse al iniciar sesión si se ejecuta desde Aplicaciones. Disbar se moverá y se volverá a abrir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2038,6 +2560,12 @@
     },
     "macOS shows a Live Activity and a menu bar icon whenever an app uses System & App Protection Override. Disbar keeps them out of your way." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS muestra una actividad en directo y un icono en la barra de menús cada vez que una app usa la Anulación de las protecciones del sistema y las apps. Disbar los quita de en medio."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2060,6 +2588,12 @@
     },
     "macOS shows the Live Activity for every app." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS muestra la actividad en directo para todas las apps."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2083,6 +2617,12 @@
     "Menu Bar Icon" : {
       "comment" : "Choice in the indicator picker.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icono en la barra de menús"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2105,6 +2645,12 @@
     },
     "Menu bar settings" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de la barra de menús"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2127,6 +2673,12 @@
     },
     "Move Disbar to your Applications folder?" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Mover Disbar a la carpeta Aplicaciones?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2149,6 +2701,12 @@
     },
     "Move to Applications" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover a Aplicaciones"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2172,6 +2730,12 @@
     "None" : {
       "comment" : "Choice in the indicator picker: show nothing.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguno"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2194,6 +2758,12 @@
     },
     "Not supported on this version of macOS." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es compatible con esta versión de macOS."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2216,6 +2786,12 @@
     },
     "Nothing appears when an app uses Protection Override. Recommended." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No aparece nada cuando una app usa la anulación de protecciones. Recomendado."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2238,6 +2814,12 @@
     },
     "Nothing is disabled. Turn Disbar off and everything comes back." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se desactiva nada. Desactiva Disbar y todo vuelve a aparecer."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2260,6 +2842,12 @@
     },
     "Nothing, the menu bar icon, or the Live Activity when an app takes control." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada, el icono de la barra de menús o la actividad en directo cuando una app toma el control."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2283,6 +2871,12 @@
     "Off" : {
       "comment" : "Status: Disbar doesn't have this permission.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2305,6 +2899,12 @@
     },
     "Off: apps Disbar hasn't seen yet show the Live Activity." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado: las apps que Disbar aún no ha detectado muestran la actividad en directo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2327,6 +2927,12 @@
     },
     "Off: apps Disbar hasn't seen yet show the menu bar icon." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado: las apps que Disbar aún no ha detectado muestran el icono de la barra de menús."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2349,6 +2955,12 @@
     },
     "Only apps you haven't trusted show an indicator. Your choice stays after restarts." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo muestran un indicador las apps en las que no confías. Tu elección se mantiene tras reiniciar."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2371,6 +2983,12 @@
     },
     "Open at login" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir al iniciar sesión"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2393,6 +3011,12 @@
     },
     "Open at login needs approval" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir al iniciar sesión necesita aprobación"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2415,6 +3039,12 @@
     },
     "Open Full Disk Access Settings…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ajustes de Acceso total al disco…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2437,6 +3067,12 @@
     },
     "Open Login Items…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ítems de inicio…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2459,6 +3095,12 @@
     },
     "Open Settings…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2481,6 +3123,12 @@
     },
     "Permissions…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permisos…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2504,6 +3152,12 @@
     "Please drag Disbar into your Applications folder in Finder, then open it from there.\n\n%@" : {
       "comment" : "%@ is an error message from macOS.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra Disbar a la carpeta Aplicaciones en el Finder y ábrelo desde ahí.\n\n%@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2527,6 +3181,12 @@
     "Protection Override" : {
       "comment" : "Short for System & App Protection Override.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anulación de protecciones"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2549,6 +3209,12 @@
     },
     "Protection Override Indicator" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indicador de anulación de protecciones"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2572,6 +3238,12 @@
     "Protection Override menu bar icon" : {
       "comment" : "Read by VoiceOver for a picture of the icon.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icono de anulación de protecciones de la barra de menús"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2594,6 +3266,12 @@
     },
     "Quit" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2616,6 +3294,12 @@
     },
     "Recommended. Lets Disbar confirm the menu bar icon is gone." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recomendado. Permite a Disbar confirmar que el icono de la barra de menús ha desaparecido."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2638,6 +3322,12 @@
     },
     "Release Notes" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas de la versión"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2661,6 +3351,12 @@
     "Remove App" : {
       "comment" : "Read by VoiceOver for the − button below Trusted Apps. It takes an app off the list and doesn't uninstall it.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar app"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2683,6 +3379,12 @@
     },
     "Remove from List" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar de la lista"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2705,6 +3407,12 @@
     },
     "Report an Issue…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informar de un problema…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2727,6 +3435,12 @@
     },
     "Select “com.apple.universalaccess.plist”, then click Allow." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona “com.apple.universalaccess.plist” y haz clic en Permitir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2749,6 +3463,12 @@
     },
     "Settings file access" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acceso a archivos de ajustes"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2771,6 +3491,12 @@
     },
     "Settings were restored, but Disbar couldn’t be moved to the Trash" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se han restaurado los ajustes, pero no se ha podido mover Disbar a la Papelera"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2793,6 +3519,12 @@
     },
     "Settings…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2816,6 +3548,12 @@
     "Show it for" : {
       "comment" : "Label of a menu with the choices “All Apps” and “Untrusted Apps”. “It” is the Protection Override indicator.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrarlo en"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2839,6 +3577,12 @@
     "Step %lld of 3" : {
       "comment" : "%lld is the number of the current setup step.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso %lld de 3"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2862,6 +3606,12 @@
     "System & App Protection Override" : {
       "comment" : "A permission in System Settings › Privacy & Security. Use the exact wording macOS uses in this language.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anulación de las protecciones del sistema y las apps"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2884,6 +3634,12 @@
     },
     "The Live Activity can't be hidden" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede ocultar la actividad en directo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2906,6 +3662,12 @@
     },
     "The menu bar icon can't be hidden" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede ocultar el icono de la barra de menús"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2928,6 +3690,12 @@
     },
     "The menu bar icon is still showing. Disbar couldn't remove it and will keep trying every few minutes." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El icono de la barra de menús sigue visible. Disbar no ha podido quitarlo y seguirá intentándolo cada pocos minutos."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2950,6 +3718,12 @@
     },
     "The menu bar icon is what macOS shows when a Live Activity is hidden." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El icono de la barra de menús es lo que macOS muestra cuando una actividad en directo está oculta."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2972,6 +3746,12 @@
     },
     "Trust new apps automatically" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confiar automáticamente en las apps nuevas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2994,6 +3774,12 @@
     },
     "Trust the apps you use" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confía en las apps que usas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3016,6 +3802,12 @@
     },
     "Trusted Apps" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps de confianza"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3038,6 +3830,12 @@
     },
     "Trusted apps stay quiet. Other apps show the Live Activity." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps de confianza no muestran nada. Las demás muestran la actividad en directo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3060,6 +3858,12 @@
     },
     "Trusted apps stay quiet. Other apps show the menu bar icon." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps de confianza no muestran nada. Las demás muestran el icono de la barra de menús."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3082,6 +3886,12 @@
     },
     "Trusted apps, listed below, never show it." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps de confianza, en la lista de abajo, nunca lo muestran."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3104,6 +3914,12 @@
     },
     "Try Again" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3126,6 +3942,12 @@
     },
     "Turn an app on to trust it. Trusted apps never show an indicator." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa una app para confiar en ella. Las apps de confianza nunca muestran un indicador."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3148,6 +3970,12 @@
     },
     "Uninstall" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desinstalar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3170,6 +3998,12 @@
     },
     "Uninstall Disbar?" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Desinstalar Disbar?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3192,6 +4026,12 @@
     },
     "Uninstall Disbar…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desinstalar Disbar…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3215,6 +4055,12 @@
     "Unknown menu visibility value." : {
       "comment" : "Error when a macOS setting has a value Disbar doesn't recognize.",
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor de visibilidad del menú desconocido."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3237,6 +4083,12 @@
     },
     "Untrusted Apps" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps que no son de confianza"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3259,6 +4111,12 @@
     },
     "Using Protection Override now" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando la anulación de protecciones ahora"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3281,6 +4139,12 @@
     },
     "Using Protection Override now · Live Activity showing" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando la anulación de protecciones ahora · se muestra la actividad en directo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3303,6 +4167,12 @@
     },
     "Using Protection Override now · menu bar icon showing" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando la anulación de protecciones ahora · se muestra el icono de la barra de menús"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3325,6 +4195,12 @@
     },
     "Waiting for access…" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando acceso…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3347,6 +4223,12 @@
     },
     "Welcome to Disbar" : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te damos la bienvenida a Disbar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3369,6 +4251,12 @@
     },
     "You can change this any time from the Disbar window." : {
       "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes cambiarlo cuando quieras desde la ventana de Disbar."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",

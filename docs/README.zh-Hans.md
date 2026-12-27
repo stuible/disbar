@@ -37,7 +37,7 @@
    - **系统与App保护覆盖（推荐）：** 让 Disbar 能够确认菜单栏图标已消失，并在图标再次出现时立即移除。不授予此权限时，Disbar 仍会借助 macOS 日志隐藏图标，但无法在屏幕上确认结果。点击 **“打开设置…”**，用 **+** 添加 Disbar，依次点击每项旁边的 **“好”**，然后点击 **“允许系统与App保护覆盖”**。
 4. 点击 **“继续”**，然后**选择显示方式：** **“不显示”**、**“菜单栏图标”** 或 **“实时活动”**。如果选择菜单栏图标或实时活动，可以在 **“显示对象”** 中选择 **“所有应用”** 或仅 **“未受信任的应用”**。最后点击 **“完成”**。
 
-Disbar 只修改 macOS 自身的两处设置：控制中心的菜单栏图标列表（`~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences`），以及已隐藏实时活动的应用列表（`~/Library/Preferences/com.apple.universalaccess.plist`）。任何数据都不会离开你的 Mac。
+Disbar 只修改 macOS 自身的两处设置：控制中心的菜单栏图标列表（`~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences`），以及已隐藏实时活动的应用列表（`~/Library/Preferences/com.apple.universalaccess.plist`）。这些文件的内容不会离开你的 Mac。检查和下载更新时，Disbar 会连接 GitHub。
 
 ### 使用 Disbar
 

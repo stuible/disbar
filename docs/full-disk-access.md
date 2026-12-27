@@ -1,6 +1,6 @@
 # Allow Full Disk Access
 
-Disbar doesn't need Full Disk Access anymore—during setup, you can grant access to just the two macOS settings files it changes (Control Center's menu bar list and `com.apple.universalaccess.plist`). Full Disk Access remains available as an optional fallback if you can't select a file, and existing installations that already granted it continue to work. Disbar uses the access for nothing else, and nothing leaves your Mac.
+Disbar doesn't need Full Disk Access anymore—during setup, you can grant access to just the two macOS settings files it changes (Control Center's menu bar list and `com.apple.universalaccess.plist`). Full Disk Access remains available as an optional fallback if you can't select a file, and existing installations that already granted it continue to work. Disbar uses the access for nothing else, and the contents of these settings files stay on your Mac. Disbar connects to GitHub to check for and download updates.
 
 These steps are for macOS 27.3 and later. You can also expand **Can't select a file? Use Full Disk Access instead** in Disbar's Allow Access setup step.
 

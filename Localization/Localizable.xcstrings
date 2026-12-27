@@ -1343,24 +1343,24 @@
       },
       "comment" : "The two numbers are a macOS version, such as 27.3."
     },
-    "Disbar changes nothing else in these files or anywhere else, and nothing leaves your Mac. You can remove access in System Settings › Privacy & Security." : {
+    "Disbar changes nothing else in these files or anywhere else, and their contents stay on your Mac. Update checks connect to GitHub. You can remove access in System Settings › Privacy & Security." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Другие настройки не изменятся. Данные не покидают Mac. Отозвать доступ можно в разделе «Системные настройки» › «Конфиденциальность и безопасность»."
+            "state" : "needs_review",
+            "value" : "Другие настройки не изменятся. Содержимое этих файлов не покидает Mac. Для проверки обновлений Disbar подключается к GitHub. Отозвать доступ можно в разделе «Системные настройки» › «Конфиденциальность и безопасность»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disbar 不会修改这些文件中的其他任何内容，也不会上传任何数据。你随时可以在“系统设置 › 隐私与安全”中撤销访问权限。"
+            "state" : "needs_review",
+            "value" : "Disbar 不会修改这些文件中的其他任何内容，也不会上传这些文件的内容。检查更新时会连接 GitHub。你随时可以在“系统设置 › 隐私与安全”中撤销访问权限。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disbar 不會變更這些檔案中的其他內容，也不會變更其他系統設定；資料不會離開 Mac。可在「系統設定 › 隱私權與安全性」撤銷存取權限。"
+            "state" : "needs_review",
+            "value" : "Disbar 不會變更這些檔案中的其他內容，也不會變更其他系統設定；這些檔案的內容不會離開 Mac。檢查更新時會連線至 GitHub。可在「系統設定 › 隱私權與安全性」撤銷存取權限。"
           }
         }
       }

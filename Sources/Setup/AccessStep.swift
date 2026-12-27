@@ -53,7 +53,7 @@ struct AccessStep: View {
                     }
                 } footer: {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Disbar changes nothing else in these files or anywhere else, and nothing leaves your Mac. You can remove access in System Settings › Privacy & Security.")
+                        Text("Disbar changes nothing else in these files or anywhere else, and their contents stay on your Mac. Update checks connect to GitHub. You can remove access in System Settings › Privacy & Security.")
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         if model.access != .full {

@@ -1020,7 +1020,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haz clic en **+** debajo de la lista, elige **Disbar** y haz clic en **Abrir**."
+            "value" : "Haz clic en **+** debajo de la lista, elige **Disbar** y haz clic en **Añadir**."
           }
         },
         "ru" : {
@@ -1049,7 +1049,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haz clic en **+**, elige **Disbar** y haz clic en **Abrir**."
+            "value" : "Haz clic en **+**, elige **Disbar** y haz clic en **Añadir**."
           }
         },
         "ru" : {

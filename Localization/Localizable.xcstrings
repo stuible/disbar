@@ -1078,7 +1078,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haz clic en **Anular protecciones del sistema**, luego en **Aceptar** junto a cada elemento y en **Activar Acceso total al disco**."
+            "value" : "Haz clic en **Eludir protecciones del sistema**, luego en **Aceptar** junto a cada elemento y en **Activar acceso total al disco**."
           }
         },
         "ru" : {
@@ -1107,7 +1107,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haz clic en **Aceptar** junto a cada elemento y luego en **Anular protecciones del sistema**."
+            "value" : "Haz clic en **Aceptar** junto a cada elemento y luego en **Permitir anular las protecciones del sistema y las apps**."
           }
         },
         "ru" : {
@@ -2133,7 +2133,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduce tu contraseña si te la pide."
+            "value" : "Introduce tu contraseña si se te pide."
           }
         },
         "ru" : {

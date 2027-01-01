@@ -69,6 +69,24 @@
             }
           }
         },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ e mais %2$lld app não são de confiança, por isso a Atividade ao Vivo está aparecendo."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ e mais %2$lld apps não são de confiança, por isso a Atividade ao Vivo está aparecendo."
+                }
+              }
+            }
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -192,6 +210,24 @@
             }
           }
         },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ e mais %2$lld app não são de confiança, por isso o ícone da barra de menus está aparecendo."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$@ e mais %2$lld apps não são de confiança, por isso o ícone da barra de menus está aparecendo."
+                }
+              }
+            }
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -274,6 +310,12 @@
             "value" : "Aplikacja %@ nie jest zaufana, więc aktywność na żywo jest widoczna."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não é de confiança, por isso a Atividade ao Vivo está aparecendo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -319,6 +361,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aplikacja %@ nie jest zaufana, więc ikona na pasku menu jest widoczna."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não é de confiança, por isso o ícone da barra de menus está aparecendo."
           }
         },
         "ru" : {
@@ -368,6 +416,12 @@
             "value" : "Dodaj"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -415,6 +469,12 @@
             "value" : "Dodaj aplikację"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar App"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -459,6 +519,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Wszystkie aplikacje"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os Apps"
           }
         },
         "ru" : {
@@ -508,6 +574,12 @@
             "value" : "Pozwól"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -552,6 +624,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zezwól na dostęp"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir Acesso"
           }
         },
         "ru" : {
@@ -600,6 +678,12 @@
             "value" : "Zezwól na dostęp do obu plików ustawień, aby zmienić sposób wyświetlania."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o acesso aos dois arquivos de ajustes para mudar o que você vê."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -644,6 +728,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zezwól aplikacji Disbar na dostęp do plików ustawień, aby to zmienić."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o acesso aos arquivos de ajustes do Disbar para mudar isto."
           }
         },
         "ru" : {
@@ -692,6 +782,12 @@
             "value" : "Zezwól na dostęp do ustawień aktywności na żywo"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir Acesso aos Ajustes de Atividades ao Vivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -736,6 +832,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zezwól na dostęp do ustawień paska menu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir Acesso aos Ajustes da Barra de Menus"
           }
         },
         "ru" : {
@@ -784,6 +886,12 @@
             "value" : "Zezwól na dostęp do ustawień aktywności na żywo, aby aplikacja Disbar mogła zapisać tę zmianę."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o acesso aos ajustes de Atividades ao Vivo para que o Disbar possa salvar isto."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -828,6 +936,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zezwól na dostęp do ustawień paska menu, aby aplikacja Disbar mogła zmienić ikonę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o acesso aos ajustes da barra de menus para que o Disbar possa mudar isto."
           }
         },
         "ru" : {
@@ -876,6 +990,12 @@
             "value" : "Zezwól na dostęp do ustawień paska menu, aby aplikacja Disbar mogła je uaktualnić."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o acesso aos ajustes da barra de menus para que o Disbar possa atualizá-los."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -920,6 +1040,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zezwól na dostęp…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir Acesso…"
           }
         },
         "ru" : {
@@ -968,6 +1094,12 @@
             "value" : "Zezwól na działanie aplikacji Disbar w rzeczach otwieranych podczas logowania, aby działała po ponownym uruchomieniu."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o Disbar nos Itens de Início para que ele continue funcionando depois de reiniciar o Mac."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1014,6 +1146,12 @@
             "value" : "Zezwól na działanie aplikacji Disbar w rzeczach otwieranych podczas logowania."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o Disbar nos Itens de Início."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1058,6 +1196,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zezwól na obejście ochrony…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir Ignorar Proteção…"
           }
         },
         "ru" : {
@@ -1107,6 +1251,12 @@
             "value" : "Pozwól…"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1152,6 +1302,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Dozwolone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitido"
           }
         },
         "ru" : {
@@ -1200,6 +1356,12 @@
             "value" : "Stosuję zmianę…"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicando a mudança…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1244,6 +1406,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aplikacje pojawiają się w oknie Disbar, gdy użyją obejścia ochrony. Włącz je tam, aby oznaczyć je jako zaufane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os apps aparecem na janela do Disbar depois que usam o recurso Ignorar Proteção. Ative-os ali para confiar neles."
           }
         },
         "ru" : {
@@ -1292,6 +1460,12 @@
             "value" : "Zaufane aplikacje nie wyświetlają wskaźnika."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os apps em que você confia não mostram nada."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1336,6 +1510,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Wstecz"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
           }
         },
         "ru" : {
@@ -1384,6 +1564,12 @@
             "value" : "Nie możesz wybrać pliku? Użyj pełnego dostępu do dysku"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não consegue selecionar um arquivo? Use o Acesso Total ao Disco"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1428,6 +1614,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Anuluj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
           }
         },
         "ru" : {
@@ -1476,6 +1668,12 @@
             "value" : "Sprawdź dostęp aplikacji Disbar do jej plików ustawień, a następnie otwórz ją ponownie i spróbuj jeszcze raz ją odinstalować. Zapisane ustawienia zostały zachowane."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique o acesso do Disbar aos arquivos de ajustes, reabra o Disbar e tente desinstalar novamente. Seus ajustes salvos foram mantidos."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1520,6 +1718,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sprawdź uaktualnienia…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar Atualizações…"
           }
         },
         "ru" : {
@@ -1568,6 +1772,12 @@
             "value" : "Wybierz aplikację, którą chcesz oznaczyć jako zaufaną. Zaufane aplikacje nigdy nie wyświetlają wskaźnika."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha um app para confiar. Apps de confiança nunca mostram um indicador."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1614,6 +1824,12 @@
             "value" : "Wybierz sposób wyświetlania"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha o que você vê"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1658,6 +1874,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Wybierz sposób wyświetlania"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha o Que Você Vê"
           }
         },
         "ru" : {
@@ -1707,6 +1929,12 @@
             "value" : "Kliknij **+** pod listą, wybierz **Disbar**, a następnie kliknij **Dodaj**."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em **+** abaixo da lista, escolha **Disbar** e clique em **Adicionar**."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1752,6 +1980,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kliknij **+**, wybierz **Disbar**, a następnie kliknij **Dodaj**."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em **+**, escolha **Disbar** e clique em **Adicionar**."
           }
         },
         "ru" : {
@@ -1801,6 +2035,12 @@
             "value" : "Kliknij **Ominięcie ochrony systemowej**, następnie **OK** obok każdej pozycji i **Włącz pełny dostęp do dysku**."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em **Ignorar Proteções do Sistema**, depois em **OK** ao lado de cada item e em **Ativar Acesso Total ao Disco**."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1846,6 +2086,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kliknij **Obejście ochrony systemowej**, następnie **OK** obok każdej pozycji i **Pozwól na obchodzenie ochrony systemowej i aplikacji**."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em **Ignorar Proteções do Sistema**, depois em **OK** ao lado de cada item e em **Permitir Anulação da Proteção do Sistema e dos Apps**."
           }
         },
         "ru" : {
@@ -1895,6 +2141,12 @@
             "value" : "Kliknij poniżej **Otwórz ustawienia pełnego dostępu do dysku…**, a następnie **Pełny dostęp do dysku**."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em **Abrir Ajustes de Acesso Total ao Disco…** abaixo e depois em **Acesso Total ao Disco**."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1940,6 +2192,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kliknij **Otwórz ustawienia…**"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em **Abrir Ajustes…**"
           }
         },
         "ru" : {
@@ -1988,6 +2246,12 @@
             "value" : "Kliknij Pozwól, aby wybrać ten folder „Preferences”. Disbar zmienia tylko listę paska menu centrum sterowania."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em Permitir para escolher esta pasta “Preferences”. O Disbar muda apenas a lista da barra de menus da Central de Controle."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2032,6 +2296,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zamknięcie tego okna pozostawia aplikację Disbar uruchomioną w tle."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao fechar esta janela, o Disbar continua funcionando em segundo plano."
           }
         },
         "ru" : {
@@ -2080,6 +2350,12 @@
             "value" : "Zamknięcie tego okna kończy pracę aplikacji Disbar."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao fechar esta janela, o Disbar é encerrado."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2124,6 +2400,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "com.apple.universalaccess.plist, lista aplikacji systemu macOS z ukrytą aktywnością na żywo. Disbar dodaje do niej aplikacje."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "com.apple.universalaccess.plist, a lista do macOS de apps com a Atividade ao Vivo oculta. O Disbar adiciona apps a ela."
           }
         },
         "ru" : {
@@ -2172,6 +2454,12 @@
             "value" : "Dalej"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2216,6 +2504,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Folder „Preferences” centrum sterowania zawiera listę ikon paska menu. Disbar oznacza w nim ikonę jako ukrytą."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pasta “Preferences” da Central de Controle, que lista os ícones da barra de menus. O Disbar marca o ícone como oculto ali."
           }
         },
         "ru" : {
@@ -2265,6 +2559,12 @@
             "value" : "Nie udało się przetworzyć trackedApplications."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível interpretar trackedApplications."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2310,6 +2610,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nie udało się odczytać preferencji AXVisualSupportAgent."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler as preferências de AXVisualSupportAgent."
           }
         },
         "ru" : {
@@ -2358,6 +2664,12 @@
             "value" : "Nie udało się odczytać preferencji centrum sterowania. Sprawdź dostęp aplikacji Disbar do jej plików ustawień."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler as preferências da Central de Controle. Verifique o acesso do Disbar aos arquivos de ajustes."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2404,6 +2716,12 @@
             "value" : "Nie udało się przywrócić wszystkich ustawień"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível restaurar todos os ajustes"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2448,6 +2766,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nie udało się przywrócić ustawień paska menu. Sprawdź dostęp aplikacji Disbar do jej plików ustawień."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível restaurar os ajustes da barra de menus. Verifique o acesso do Disbar aos arquivos de ajustes."
           }
         },
         "ru" : {
@@ -2497,6 +2821,12 @@
             "value" : "Nie udało się uaktualnić trackedApplications."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível atualizar trackedApplications."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2544,6 +2874,12 @@
             "value" : "Nie udało się zapisać preferencji AXVisualSupportAgent."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível gravar as preferências de AXVisualSupportAgent."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2588,6 +2924,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nie udało się przenieść aplikacji Disbar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível mover o Disbar"
           }
         },
         "ru" : {
@@ -2640,6 +2982,12 @@
             "value" : "Disbar nie może potwierdzić, czy ikona na pasku menu jest ukryta."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar não consegue confirmar se o ícone da barra de menus está oculto."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2684,6 +3032,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Disbar nie może tutaj ukryć ikony na pasku menu. Aktualizacja jest w przygotowaniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar não consegue ocultar o ícone da barra de menus aqui. Uma atualização está a caminho."
           }
         },
         "ru" : {
@@ -2738,6 +3092,12 @@
             "value" : "Disbar nie może jeszcze ukryć ikony na pasku menu w systemie macOS %lld.%lld."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar ainda não consegue ocultar o ícone da barra de menus no macOS %1$lld.%2$lld."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2783,6 +3143,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Disbar nie zmienia niczego innego w tych plikach ani nigdzie indziej, a żadne dane nie opuszczają Twojego Maca. Dostęp można odebrać w Ustawieniach systemowych › Prywatność i ochrona."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar não muda mais nada nesses arquivos nem em nenhum outro lugar, e nada sai do seu Mac. Você pode remover o acesso em Ajustes do Sistema › Privacidade e Segurança."
           }
         },
         "ru" : {
@@ -2831,6 +3197,12 @@
             "value" : "Disbar wyłączony"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar desativado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2875,6 +3247,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Disbar nie obsługuje tej wersji systemu macOS. Uaktualnienie systemu macOS lub aplikacji Disbar może rozwiązać ten problem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar não é compatível com esta versão do macOS. Atualizar o macOS ou o Disbar pode resolver isso."
           }
         },
         "ru" : {
@@ -2923,6 +3301,12 @@
             "value" : "Disbar włączony"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar ativado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2967,6 +3351,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Pomoc aplikacji Disbar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuda do Disbar"
           }
         },
         "ru" : {
@@ -3015,6 +3405,12 @@
             "value" : "Disbar ukrywa aktywność na żywo i ikonę na pasku menu, zmieniając dwa pliki ustawień systemu macOS. Kliknij Pozwól… obok każdego z nich, a następnie kliknij Pozwól w otwartym oknie. Disbar wybierze odpowiedni plik."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar oculta a Atividade ao Vivo e o ícone da barra de menus mudando dois arquivos de ajustes do macOS. Clique em Permitir… ao lado de cada um e depois em Permitir na janela que abrir. O Disbar seleciona o arquivo certo para você."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3059,6 +3455,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aplikacja Disbar automatycznie ukrywa ikonę paska menu, ale bez obejścia ochrony nie może potwierdzić, że zniknęła."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar oculta o ícone da barra de menus automaticamente, mas não consegue confirmar que ele sumiu sem o recurso Ignorar Proteção."
           }
         },
         "ru" : {
@@ -3107,6 +3509,12 @@
             "value" : "Disbar pozostawia aktywność na żywo w formie wyświetlanej przez system macOS."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar deixa a Atividade ao Vivo como o macOS a mostra."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3151,6 +3559,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aplikacja Disbar utraciła dostęp do swoich plików ustawień, więc ikona może pojawić się ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar perdeu o acesso aos arquivos de ajustes, então o ícone pode voltar."
           }
         },
         "ru" : {
@@ -3199,6 +3613,12 @@
             "value" : "Aplikacja Disbar wymaga dostępu"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar precisa de acesso"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3243,6 +3663,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aplikacja Disbar wymaga uwagi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar precisa da sua atenção"
           }
         },
         "ru" : {
@@ -3291,6 +3717,12 @@
             "value" : "Aplikacja Disbar próbowała usunąć ikonę z paska menu, ale system macOS nie potwierdził jej usunięcia. Zezwól na obejście ochrony, aby aplikacja Disbar mogła bezpośrednio sprawdzić pasek menu."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar tentou remover o ícone da barra de menus, mas o macOS não informou que ele sumiu. Permita o recurso Ignorar Proteção para que o Disbar possa verificar a barra de menus diretamente."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3337,6 +3769,12 @@
             "value" : "Aplikacja Disbar przywróci ikonę obejścia ochrony na pasku menu i aktywności na żywo do stanu ustawionego przez system macOS, usunie się z rzeczy otwieranych podczas logowania i przeniesie się do Kosza.\n\nNastępnie możesz także odebrać aplikacji Disbar dostęp do plików i uprawnienie do obejścia ochrony systemowej i aplikacji w Ustawieniach systemowych › Prywatność i ochrona."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Disbar vai deixar o ícone de Ignorar Proteção na barra de menus e as Atividades ao Vivo como estavam no macOS, sair dos Itens de Início e se mover para o Lixo.\n\nDepois, você também pode remover o acesso do Disbar aos arquivos e a permissão Ignorar Proteção do Sistema e dos Apps em Ajustes do Sistema › Privacidade e Segurança."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3381,6 +3819,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gotowe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluir"
           }
         },
         "ru" : {
@@ -3430,6 +3874,12 @@
             "value" : "Aby zakończyć odinstalowywanie, przeciągnij aplikację Disbar do Kosza w Finderze.\n\n%@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arraste o Disbar para o Lixo no Finder para concluir a desinstalação.\n\n%@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3474,6 +3924,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Wprowadź hasło i kliknij w **Modyfikuj ustawienia**."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite sua senha e clique em **Modificar Ajustes**."
           }
         },
         "ru" : {
@@ -3522,6 +3978,12 @@
             "value" : "Jeśli pojawi się prośba, wprowadź hasło."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite sua senha, se for solicitada."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3566,6 +4028,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ogólne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geral"
           }
         },
         "ru" : {
@@ -3614,6 +4082,12 @@
             "value" : "Ukrywam ikonę paska menu w tle…"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultando o ícone da barra de menus em segundo plano…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3658,6 +4132,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ukrywam ikonę paska menu… System macOS obecnie ją wyświetla."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultando o ícone da barra de menus… O macOS está mostrando o ícone agora."
           }
         },
         "ru" : {
@@ -3707,6 +4187,12 @@
             "value" : "Nieukończone"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incompleto"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3753,6 +4239,12 @@
             "value" : "Chroń swojego Maca"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantenha seu Mac protegido"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3797,6 +4289,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zachowuje wybór po ponownym uruchomieniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantém sua escolha depois que você reinicia o Mac."
           }
         },
         "ru" : {
@@ -3846,6 +4344,12 @@
             "value" : "Ostatnio używane: %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último uso: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3890,6 +4394,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aktywności na żywo i ikona paska menu są ukryte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As Atividades ao Vivo e o ícone da barra de menus estão ocultos."
           }
         },
         "ru" : {
@@ -3938,6 +4448,12 @@
             "value" : "Aktywności na żywo są ukryte. Zamiast nich aplikacje wyświetlają ikonę paska menu."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As Atividades ao Vivo estão ocultas. Os apps mostram o ícone da barra de menus no lugar delas."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3982,6 +4498,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aktywności na żywo pozostają ukryte, a ikona paska menu pojawia się dla każdej aplikacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As Atividades ao Vivo ficam ocultas, e o ícone da barra de menus aparece para todos os apps."
           }
         },
         "ru" : {
@@ -4031,6 +4553,12 @@
             "value" : "Aktywność na żywo"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atividade ao Vivo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4075,6 +4603,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ustawienia aktywności na żywo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de Atividades ao Vivo"
           }
         },
         "ru" : {
@@ -4129,6 +4663,12 @@
             "value" : "System macOS %lld.%lld nie jest jeszcze obsługiwany"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS %1$lld.%2$lld ainda não é compatível"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4174,6 +4714,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "System macOS pozwala aplikacji Disbar zachować uprawnienia i uruchamiać się przy logowaniu tylko wtedy, gdy znajduje się ona w folderze Aplikacje. Disbar przeniesie się tam i otworzy ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS só permite que o Disbar mantenha as permissões e abra no início da sessão quando ele está na pasta Aplicativos. O Disbar vai se mover para lá e reabrir."
           }
         },
         "ru" : {
@@ -4222,6 +4768,12 @@
             "value" : "System macOS wyświetla aktywność na żywo i ikonę na pasku menu, gdy aplikacja używa obejścia ochrony systemowej i aplikacji. Aplikacja Disbar ukrywa je, aby nie przeszkadzały."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS mostra uma Atividade ao Vivo e um ícone na barra de menus sempre que um app usa o recurso Ignorar Proteção do Sistema e dos Apps. O Disbar tira os dois do seu caminho."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4266,6 +4818,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "System macOS wyświetla aktywność na żywo dla każdej aplikacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS mostra a Atividade ao Vivo para todos os apps."
           }
         },
         "ru" : {
@@ -4315,6 +4873,12 @@
             "value" : "Ikona paska menu"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ícone da Barra de Menus"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4359,6 +4923,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ustawienia paska menu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes da barra de menus"
           }
         },
         "ru" : {
@@ -4407,6 +4977,12 @@
             "value" : "Przenieść aplikację Disbar do folderu Aplikacje?"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover o Disbar para a pasta Aplicativos?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4451,6 +5027,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Przenieś do Aplikacji"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover para Aplicativos"
           }
         },
         "ru" : {
@@ -4500,6 +5082,12 @@
             "value" : "Brak"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4544,6 +5132,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nie jest obsługiwane w tej wersji systemu macOS."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não compatível com esta versão do macOS."
           }
         },
         "ru" : {
@@ -4592,6 +5186,12 @@
             "value" : "Gdy aplikacja używa obejścia ochrony, nic się nie pojawia. Zalecane."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada aparece quando um app usa o recurso Ignorar Proteção. Recomendado."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4638,6 +5238,12 @@
             "value" : "Nic nie jest wyłączone. Wyłącz aplikację Disbar, aby wszystko przywrócić."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada é desativado. Desative o Disbar e tudo volta a aparecer."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4682,6 +5288,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nic, ikona paska menu lub aktywność na żywo, gdy aplikacja przejmuje kontrolę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada, o ícone da barra de menus ou a Atividade ao Vivo quando um app assume o controle."
           }
         },
         "ru" : {
@@ -4731,6 +5343,12 @@
             "value" : "Wyłączone"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desativado"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4775,6 +5393,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Wyłączone: aplikacje, których Disbar jeszcze nie wykrył, wyświetlają aktywność na żywo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desativado: apps que o Disbar ainda não viu mostram a Atividade ao Vivo."
           }
         },
         "ru" : {
@@ -4823,6 +5447,12 @@
             "value" : "Wyłączone: aplikacje, których Disbar jeszcze nie wykrył, wyświetlają ikonę paska menu."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desativado: apps que o Disbar ainda não viu mostram o ícone da barra de menus."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4867,6 +5497,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tylko aplikacje, którym nie ufasz, wyświetlają wskaźnik. Wybór zostaje zachowany po ponownym uruchomieniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só os apps em que você não confia mostram um indicador. Sua escolha continua valendo depois de reiniciar."
           }
         },
         "ru" : {
@@ -4915,6 +5551,12 @@
             "value" : "Otwieraj podczas logowania"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir no início da sessão"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4959,6 +5601,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Otwieranie podczas logowania wymaga zgody"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir no início da sessão precisa de aprovação"
           }
         },
         "ru" : {
@@ -5007,6 +5655,12 @@
             "value" : "Otwórz ustawienia pełnego dostępu do dysku…"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes de Acesso Total ao Disco…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5051,6 +5705,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Otwórz rzeczy otwierane podczas logowania…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Itens de Início…"
           }
         },
         "ru" : {
@@ -5099,6 +5759,12 @@
             "value" : "Otwórz ustawienia…"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5143,6 +5809,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Uprawnienia…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissões…"
           }
         },
         "ru" : {
@@ -5192,6 +5864,12 @@
             "value" : "Przeciągnij aplikację Disbar do folderu Aplikacje w Finderze, a następnie otwórz ją z tego folderu.\n\n%@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arraste o Disbar para a pasta Aplicativos no Finder e abra-o de lá.\n\n%@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5239,6 +5917,12 @@
             "value" : "Obejście ochrony"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorar Proteção"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5283,6 +5967,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Wskaźnik obejścia ochrony"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indicador de Ignorar Proteção"
           }
         },
         "ru" : {
@@ -5332,6 +6022,12 @@
             "value" : "Ikona obejścia ochrony na pasku menu"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ícone de Ignorar Proteção na barra de menus"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5376,6 +6072,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zakończ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encerrar"
           }
         },
         "ru" : {
@@ -5424,6 +6126,12 @@
             "value" : "Zalecane. Pozwala aplikacji Disbar potwierdzić, że ikona na pasku menu zniknęła."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recomendado. Permite que o Disbar confirme que o ícone da barra de menus sumiu."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5468,6 +6176,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Informacje o wydaniu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas da Versão"
           }
         },
         "ru" : {
@@ -5517,6 +6231,12 @@
             "value" : "Usuń aplikację z listy"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover App"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5561,6 +6281,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Usuń z listy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover da Lista"
           }
         },
         "ru" : {
@@ -5609,6 +6335,12 @@
             "value" : "Zgłoś problem…"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatar um Problema…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5653,6 +6385,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Wybierz plik com.apple.universalaccess.plist, a następnie kliknij Pozwól."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione “com.apple.universalaccess.plist” e clique em Permitir."
           }
         },
         "ru" : {
@@ -5701,6 +6439,12 @@
             "value" : "Dostęp do plików ustawień"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesso aos arquivos de ajustes"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5747,6 +6491,12 @@
             "value" : "Ustawienia zostały przywrócone, ale nie udało się przenieść aplikacji Disbar do Kosza"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os ajustes foram restaurados, mas não foi possível mover o Disbar para o Lixo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5791,6 +6541,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ustawienia…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes…"
           }
         },
         "ru" : {
@@ -5840,6 +6596,12 @@
             "value" : "Pokazuj wskaźnik dla"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar para"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5885,6 +6647,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Krok %lld z 3"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etapa %lld de 3"
           }
         },
         "ru" : {
@@ -5934,6 +6702,12 @@
             "value" : "Obejście ochrony systemowej i aplikacji"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorar Proteção do Sistema e dos Apps"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5978,6 +6752,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nie można ukryć aktywności na żywo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível ocultar a Atividade ao Vivo"
           }
         },
         "ru" : {
@@ -6026,6 +6806,12 @@
             "value" : "Nie można ukryć ikony na pasku menu"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível ocultar o ícone da barra de menus"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6070,6 +6856,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ikona na pasku menu jest nadal widoczna. Disbar nie mógł jej usunąć i będzie próbować ponownie co kilka minut."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ícone da barra de menus ainda está aparecendo. O Disbar não conseguiu removê-lo e vai continuar tentando a cada poucos minutos."
           }
         },
         "ru" : {
@@ -6118,6 +6910,12 @@
             "value" : "Ikona na pasku menu jest wyświetlana przez system macOS, gdy aktywność na żywo jest ukryta."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ícone da barra de menus é o que o macOS mostra quando uma Atividade ao Vivo está oculta."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6162,6 +6960,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ufaj nowym aplikacjom automatycznie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confiar em novos apps automaticamente"
           }
         },
         "ru" : {
@@ -6210,6 +7014,12 @@
             "value" : "Zaufaj używanym aplikacjom"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confie nos apps que você usa"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6254,6 +7064,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zaufane aplikacje"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps de Confiança"
           }
         },
         "ru" : {
@@ -6302,6 +7118,12 @@
             "value" : "Zaufane aplikacje nie wyświetlają wskaźnika. Inne aplikacje wyświetlają aktywność na żywo."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps de confiança não mostram nada. Os outros mostram a Atividade ao Vivo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6346,6 +7168,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zaufane aplikacje nie wyświetlają wskaźnika. Inne aplikacje wyświetlają ikonę na pasku menu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps de confiança não mostram nada. Os outros mostram o ícone da barra de menus."
           }
         },
         "ru" : {
@@ -6394,6 +7222,12 @@
             "value" : "Wymienione poniżej zaufane aplikacje nigdy jej nie wyświetlają."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os apps de confiança, listados abaixo, nunca o mostram."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6438,6 +7272,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Spróbuj ponownie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar Novamente"
           }
         },
         "ru" : {
@@ -6486,6 +7326,12 @@
             "value" : "Włącz aplikację, aby jej zaufać. Zaufane aplikacje nigdy nie wyświetlają wskaźnika."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative um app para confiar nele. Apps de confiança nunca mostram um indicador."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6530,6 +7376,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Odinstaluj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desinstalar"
           }
         },
         "ru" : {
@@ -6578,6 +7430,12 @@
             "value" : "Odinstalować Disbar?"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desinstalar o Disbar?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6622,6 +7480,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Odinstaluj Disbar…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desinstalar o Disbar…"
           }
         },
         "ru" : {
@@ -6671,6 +7535,12 @@
             "value" : "Nieznana wartość widoczności menu."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor desconhecido de visibilidade do menu."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6715,6 +7585,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Niezaufane aplikacje"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps Não Confiáveis"
           }
         },
         "ru" : {
@@ -6763,6 +7639,12 @@
             "value" : "Teraz używa obejścia ochrony"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando Ignorar Proteção agora"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6807,6 +7689,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Teraz używa obejścia ochrony · widoczna aktywność na żywo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando Ignorar Proteção agora · mostrando a Atividade ao Vivo"
           }
         },
         "ru" : {
@@ -6855,6 +7743,12 @@
             "value" : "Teraz używa obejścia ochrony · widoczna ikona na pasku menu"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando Ignorar Proteção agora · mostrando o ícone da barra de menus"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6899,6 +7793,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Czekam na dostęp…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando acesso…"
           }
         },
         "ru" : {
@@ -6947,6 +7847,12 @@
             "value" : "Witaj w Disbar"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boas-vindas ao Disbar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6991,6 +7897,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Możesz to zmienić w dowolnej chwili w oknie aplikacji Disbar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode mudar isto quando quiser na janela do Disbar."
           }
         },
         "ru" : {

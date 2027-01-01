@@ -1,4 +1,4 @@
-<p align="right">EN · <a href="docs/README.es.md" title="Español">ES</a> · <a href="docs/README.de.md" title="Deutsch">DE</a> · <a href="docs/README.pl.md" title="Polski">PL</a> · <a href="docs/README.zh-Hans.md" title="简体中文">简体</a> · <a href="docs/README.zh-Hant.md" title="繁體中文">繁體</a> · <a href="docs/README.ja.md" title="日本語">日本語</a> · <a href="docs/README.ru.md" title="Русский">РУС</a></p>
+<p align="right">EN · <a href="docs/README.es.md" title="Español">ES</a> · <a href="docs/README.de.md" title="Deutsch">DE</a> · <a href="docs/README.pl.md" title="Polski">PL</a> · <a href="docs/README.pt-BR.md" title="Português (Brasil)">PT-BR</a> · <a href="docs/README.zh-Hans.md" title="简体中文">简体</a> · <a href="docs/README.zh-Hant.md" title="繁體中文">繁體</a> · <a href="docs/README.ja.md" title="日本語">日本語</a> · <a href="docs/README.ru.md" title="Русский">РУС</a></p>
 
 <h1 align="center">
   <img src="Assets/readme-header.svg" alt="Disbar" width="188" height="64">
